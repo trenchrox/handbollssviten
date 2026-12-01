@@ -47,7 +47,7 @@ Typsnittsbyten (till exempel nya rubriktypsnitt) gäller bara apparna och starts
 
 ## Förslag: gemensam profil (delvis beslutat)
 
-Status: **delvis beslutat 2026-12-01**, se `Designbeslut_och_plan.md`. Det som gäller nu: en profil per klubb, klubben kan ha många lag, listan med aktiva lag gäller alla appar, och temat (mörkt och ljust) följer apparna. Förslaget nedan är den första versionen (ett lag, `lagId`) och är delvis ersatt: läs `Designbeslut_och_plan.md` först. Inget av detta är byggt, och inget i apparna ska ändras förrän beslutet införs.
+Status: **delvis beslutat 2026-12-01**, se `Designbeslut_och_plan.md`. Det som gäller nu: en profil per klubb, klubben kan ha många lag, listan med aktiva lag gäller alla appar, och temat (mörkt och ljust) följer apparna. Förslaget nedan är den första versionen (ett lag, `lagId`) och är delvis ersatt: läs `Designbeslut_och_plan.md` först. **Startsidan skapar profilen sedan 2026-12-01** (format v1, nyckeln `svit_session`, se `Designbeslut_och_plan.md`). Ingen app läser den än, och inget i apparna ska ändras förrän beslutet införs.
 
 ### Mål
 Man skapar eller väljer sitt lag en gång, på startsidan, och apparna använder det i stället för att var och en frågar efter lagnamn och logga. Det är ingen riktig inloggning: ingen kontrollerar vem man är.

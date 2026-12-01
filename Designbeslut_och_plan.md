@@ -81,7 +81,7 @@ Det här ersätter första versionen av förslaget i `CLAUDE.md` (en profil med 
 
 ## 2b. Status
 
-- **Införd:** profilrutan på startsidan (`index.html`). Första gången man öppnar startsidan utan profil visas rutan "Skapa klubbens profil": klubbnamn, valfri logga och ett eller flera lag (ålderskull och valfritt namn, ett markerat som aktivt). **Senare** stänger rutan utan att skapa något, och den kommer inte tillbaka under samma webbläsarsession men visas igen nästa gång. Med en profil visas ett litet märke uppe till vänster (logga eller initialer, klubbnamn och aktivt lag). Klick på märket öppnar profilen för att ändra klubb, logga och lag eller byta aktivt lag.
+- **Införd:** profilrutan på startsidan (`index.html`). Första gången man öppnar startsidan utan profil visas rutan "Skapa klubbens profil": klubbnamn, valfri logga och ett eller flera lag (ålderskull och valfritt namn, ett markerat som aktivt). **Senare** stänger rutan utan att skapa något, och den kommer inte tillbaka under samma webbläsarsession men visas igen nästa gång. Med en profil visas ett litet märke centrerat ovanför "Välj app" (logga eller initialer, klubbnamn och aktivt lag). Klick på märket öppnar profilen för att ändra klubb, logga och lag eller byta aktivt lag.
 - **Inte gjort:** ingen app läser profilen än, ingen namnskylt, ingen lagväljare i apparna och ingen ny design. Det kommer app för app.
 
 ## 3. Öppna frågor

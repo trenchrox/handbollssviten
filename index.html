@@ -59,9 +59,7 @@
   .desc { color: var(--ink-dim); font-size: 15px; margin-top: -8px; }
 
   /* ---------- Gemensam profil (klubb och lag) ---------- */
-  body { position: relative; }
-  .profil-chip { position: absolute; top: max(18px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); z-index: 5;
-    display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 6px 14px 6px 6px; cursor: pointer;
+  .profil-chip { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 auto 22px; padding: 6px 14px 6px 6px; cursor: pointer;
     background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; text-align: left; }
   .profil-chip[hidden] { display: none; }
   .profil-chip:hover { border-color: var(--accent); }
@@ -101,6 +99,10 @@
 <main>
   <header>
     <h1 class="sr">Handbollssviten</h1>
+    <button type="button" class="profil-chip" id="profilChip" hidden aria-haspopup="dialog">
+      <span class="crest" id="profilCrest" aria-hidden="true"></span>
+      <span><b id="profilNamn"></b><small id="profilLag"></small></span>
+    </button>
     <p>Välj app</p>
   </header>
 
@@ -200,10 +202,6 @@
   <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.</footer>
 </main>
 
-<button type="button" class="profil-chip" id="profilChip" hidden aria-haspopup="dialog">
-  <span class="crest" id="profilCrest" aria-hidden="true"></span>
-  <span><b id="profilNamn"></b><small id="profilLag"></small></span>
-</button>
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
   <form id="profilForm" novalidate>
     <h2 id="profilTitel">Skapa klubbens profil</h2>

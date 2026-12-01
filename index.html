@@ -59,16 +59,19 @@
   .desc { color: var(--ink-dim); font-size: 15px; margin-top: -8px; }
 
   /* ---------- Gemensam profil (klubb och lag) ---------- */
-  .profil-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; margin: 0 auto 26px; padding: 10px 22px 12px; cursor: pointer;
-    background: transparent; border: 1px solid transparent; color: var(--ink); font: inherit; text-align: center; }
+  .profil-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; margin: 0 auto 26px; padding: 6px 22px 6px; color: var(--ink); text-align: center; }
   .profil-chip[hidden] { display: none; }
-  .profil-chip:hover { border-color: var(--line); background: rgba(28,28,30,0.55); }
-  .profil-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .profil-chip .crest { display: flex; align-items: center; justify-content: center; flex: none; color: var(--accent); font-weight: 700; }
   .profil-chip .crest.initialer { width: 104px; height: 104px; font-size: 34px; background: var(--panel-hi); border: 1px solid var(--line); }
   .profil-chip .crest img { display: block; height: 120px; width: auto; max-width: min(240px, 100%); object-fit: contain; }
   .profil-chip b { display: block; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
-  .profil-chip small { display: block; margin-top: 2px; color: var(--ink-dim); font-size: 14px; }
+  .lagval { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .lagval button { padding: 9px 18px; font: inherit; font-weight: 700; color: var(--ink); background: var(--panel); border: 1px solid var(--line); cursor: pointer; }
+  .lagval button:hover { border-color: var(--accent); }
+  .lagval button[aria-checked="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
+  .lagval button:focus-visible, .profil-edit:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .profil-edit { padding: 4px 8px; font: inherit; font-size: 13px; color: var(--ink-dim); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .profil-edit:hover { color: var(--ink); }
   dialog.profil { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 0; color: var(--ink);
     background: var(--panel); border: 1px solid var(--line); }
   dialog.profil::backdrop { background: rgba(0,0,0,0.7); }
@@ -86,7 +89,7 @@
   .profil .btn:hover { border-color: var(--accent); }
   .profil .btn.pri { background: var(--accent); color: #000; border-color: var(--accent); }
   .profil .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .profil .lagrad { display: grid; grid-template-columns: auto 1fr 1.2fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .profil .lagrad { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
   .profil .lagrad input[type=radio] { width: 18px; height: 18px; accent-color: var(--accent); }
   .profil .lagrad .x { padding: 9px 11px; }
   .profil .lagnot { margin: 4px 0 0; font-size: 12px; color: var(--ink-dim); }
@@ -99,10 +102,12 @@
 <main>
   <header>
     <h1 class="sr">Handbollssviten</h1>
-    <button type="button" class="profil-chip" id="profilChip" hidden aria-haspopup="dialog">
+    <div class="profil-chip" id="profilChip" hidden>
       <span class="crest" id="profilCrest" aria-hidden="true"></span>
-      <span><b id="profilNamn"></b><small id="profilLag"></small></span>
-    </button>
+      <b id="profilNamn"></b>
+      <div class="lagval" id="profilLagval" role="radiogroup" aria-label="Aktivt lag"></div>
+      <button type="button" class="profil-edit" id="profilEdit" aria-haspopup="dialog">Redigera profil</button>
+    </div>
     <p>Välj app</p>
   </header>
 
@@ -205,7 +210,7 @@
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
   <form id="profilForm" novalidate>
     <h2 id="profilTitel">Skapa klubbens profil</h2>
-    <p class="lead" id="profilLead">Profilen delas av alla appar på den här enheten, så att du slipper fylla i klubb och lag i varje app. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten.</p>
+    <p class="lead" id="profilLead">Profilen delas av alla appar på den här enheten, så att du slipper fylla i klubb och lag i varje app. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten. Det lag du väljer på startsidan är det som visas i apparna.</p>
     <label class="l" for="pfKlubb">Klubbnamn</label>
     <input type="text" id="pfKlubb" maxlength="60" autocomplete="off" placeholder="Till exempel Lugi HF">
     <label class="l" for="pfLogga">Klubbens logga (valfri)</label>
@@ -214,7 +219,7 @@
     <label class="l">Lag</label>
     <div id="pfLag"></div>
     <button type="button" class="btn" id="pfNyttLag">+ Lägg till lag</button>
-    <p class="lagnot">Fyll i ålderskull, till exempel P14 eller F12. Namn är valfritt. Markera vilket lag som är aktivt, det går att byta senare.</p>
+    <p class="lagnot">Fyll i ålderskull för varje lag, till exempel F2014 eller P14. Markera vilket lag som är aktivt. Det byter du lätt på startsidan.</p>
     <p class="fel" id="pfFel" role="alert"></p>
     <div class="knappar"><button type="button" class="btn" id="pfAvbryt">Senare</button><button type="submit" class="btn pri">Spara profil</button></div>
   </form>
@@ -234,7 +239,6 @@
   }
   function save(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
   function aktivt(d){ for (var i = 0; i < d.lag.length; i++) if (d.lag[i].id === d.aktivtLagId) return d.lag[i]; return d.lag[0]; }
-  function lagText(l){ return l.namn ? l.aldersgrupp + ' · ' + l.namn : l.aldersgrupp; }
   function initialer(n){ var p = n.trim().split(/\s+/); return ((p[0] || '')[0] || '?').toUpperCase() + ((p[1] || '')[0] || '').toUpperCase(); }
 
   function renderChip(){
@@ -247,8 +251,14 @@
     if (d.klubb.logga) { var im = document.createElement('img'); im.alt = ''; im.src = d.klubb.logga; crest.appendChild(im); }
     else crest.textContent = initialer(d.klubb.namn);
     document.getElementById('profilNamn').textContent = d.klubb.namn;
-    document.getElementById('profilLag').textContent = lagText(aktivt(d));
-    chip.setAttribute('aria-label', 'Klubbprofil: ' + d.klubb.namn + ', ' + lagText(aktivt(d)) + '. Öppna för att ändra.');
+    var val = document.getElementById('profilLagval'), akt = aktivt(d);
+    val.textContent = '';
+    d.lag.forEach(function(l){
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = l.aldersgrupp;
+      bt.setAttribute('role', 'radio'); bt.setAttribute('aria-checked', l.id === akt.id ? 'true' : 'false');
+      bt.onclick = function(){ var n = load(); if (!n) return; n.aktivtLagId = l.id; save(n); renderChip(); };
+      val.appendChild(bt);
+    });
   }
 
   function renderLogo(){
@@ -264,19 +274,17 @@
       rad.setAttribute('aria-label', 'Aktivt lag'); rad.onchange = function(){ draft.aktivtLagId = l.id; };
       var a = document.createElement('input'); a.type = 'text'; a.maxLength = 12; a.value = l.aldersgrupp; a.placeholder = 'P14'; a.setAttribute('aria-label', 'Ålderskull');
       a.oninput = function(){ l.aldersgrupp = a.value; };
-      var n = document.createElement('input'); n.type = 'text'; n.maxLength = 40; n.value = l.namn || ''; n.placeholder = 'Namn (valfritt)'; n.setAttribute('aria-label', 'Lagets namn');
-      n.oninput = function(){ l.namn = n.value; };
       var x = document.createElement('button'); x.type = 'button'; x.className = 'btn x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Ta bort laget');
       x.disabled = draft.lag.length < 2;
       x.onclick = function(){ draft.lag.splice(i, 1); if (draft.aktivtLagId === l.id) draft.aktivtLagId = draft.lag[0].id; renderLag(); };
-      r.appendChild(rad); r.appendChild(a); r.appendChild(n); r.appendChild(x); elLag.appendChild(r);
+      r.appendChild(rad); r.appendChild(a); r.appendChild(x); elLag.appendChild(r);
     });
   }
 
   function open(){
     var d = load();
     draft = d ? JSON.parse(JSON.stringify(d)) : { version: 1, klubb: { id: rid('club'), namn: '' }, lag: [], aktivtLagId: null };
-    if (!draft.lag.length) { var t = { id: rid('team'), aldersgrupp: '', namn: '' }; draft.lag.push(t); draft.aktivtLagId = t.id; }
+    if (!draft.lag.length) { var t = { id: rid('team'), aldersgrupp: '' }; draft.lag.push(t); draft.aktivtLagId = t.id; }
     document.getElementById('profilTitel').textContent = d ? 'Klubbens profil' : 'Skapa klubbens profil';
     document.getElementById('pfAvbryt').textContent = d ? 'Avbryt' : 'Senare';
     elKlubb.value = draft.klubb.namn; elFel.textContent = ''; elLogga.value = '';
@@ -306,7 +314,7 @@
     minska(f, function(u){ if (!u) { elFel.textContent = 'Bilden gick inte att läsa. Prova en annan fil.'; return; } elFel.textContent = ''; draft.klubb.logga = u; renderLogo(); });
   };
   elTaBort.onclick = function(){ delete draft.klubb.logga; elLogga.value = ''; renderLogo(); };
-  document.getElementById('pfNyttLag').onclick = function(){ draft.lag.push({ id: rid('team'), aldersgrupp: '', namn: '' }); renderLag(); };
+  document.getElementById('pfNyttLag').onclick = function(){ draft.lag.push({ id: rid('team'), aldersgrupp: '' }); renderLag(); };
   document.getElementById('pfAvbryt').onclick = function(){
     if (!load()) { try { sessionStorage.setItem(LATER, '1'); } catch (e) {} }
     dlg.close();
@@ -315,15 +323,15 @@
     ev.preventDefault();
     var namn = elKlubb.value.trim();
     if (!namn) { elFel.textContent = 'Skriv klubbens namn.'; elKlubb.focus(); return; }
-    var lag = draft.lag.map(function(l){ return { id: l.id, aldersgrupp: (l.aldersgrupp || '').trim(), namn: (l.namn || '').trim() }; });
+    var lag = draft.lag.map(function(l){ return { id: l.id, aldersgrupp: (l.aldersgrupp || '').trim() }; });
     if (lag.some(function(l){ return !l.aldersgrupp; })) { elFel.textContent = 'Fyll i ålderskull för varje lag, eller ta bort laget.'; return; }
-    var ut = { version: 1, klubb: { id: draft.klubb.id, namn: namn }, lag: lag.map(function(l){ var o = { id: l.id, aldersgrupp: l.aldersgrupp }; if (l.namn) o.namn = l.namn; return o; }), aktivtLagId: draft.aktivtLagId };
+    var ut = { version: 1, klubb: { id: draft.klubb.id, namn: namn }, lag: lag.map(function(l){ return { id: l.id, aldersgrupp: l.aldersgrupp }; }), aktivtLagId: draft.aktivtLagId };
     if (draft.klubb.logga) ut.klubb.logga = draft.klubb.logga;
     if (!lag.some(function(l){ return l.id === ut.aktivtLagId; })) ut.aktivtLagId = lag[0].id;
     if (!save(ut)) { elFel.textContent = 'Profilen kunde inte sparas i webbläsaren. Är lagringen blockerad eller full?'; return; }
     dlg.close(); renderChip();
   };
-  chip.onclick = open;
+  document.getElementById('profilEdit').onclick = open;
 
   renderChip();
   var senare = false; try { senare = sessionStorage.getItem(LATER) === '1'; } catch (e) {}

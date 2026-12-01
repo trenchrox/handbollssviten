@@ -22,14 +22,16 @@ Reglerna som redan gäller står kvar i `CLAUDE.md`: kompendiet och dess systers
 9. **Samma namnskylt i alla appar:** klubbens uppladdade logga ovanför appens tvåtoniga namn (första halvan i textfärg, andra i accent), med en liten undertitel. Teambuilder har redan skylten, utan logga.
 10. **Playbook:** skylten ligger i den dolda menyn. Dessutom ett litet märke (klubbens logga) bredvid hamburgaren i verktygsraden, så att klubben syns när menyn är stängd.
 11. Saknas logga i profilen visas bara namnet. En liten platshållare kan bjuda in till att lägga till en.
+12. **Ålderskull under skylten:** under klubbens logga och appens namn finns en väljare för ålderskull (lag, till exempel P12 eller P14), som listar klubbens lag ur profilen. Valet byter vilket lag appen visar.
+13. **Klubbnamn och logga följer alltid profilen** i alla appar (se avsnitt 2).
 
 ### Startsidan
 
-12. Rubriken **Handbollssviten** i Outfit. **Tröjbakgrunden (`bakgrund.jpg`) ligger kvar**, tonad med papper i ljust och med grafit i mörkt.
-13. Numrerade kort utan ikoner och utan färgkodning, med en ojämn indelning (två stora kort överst, därefter tre i olika bredd, Matchanalys som en smal rad). **Ingen "Senast öppnad"-ruta.** Orange accent bara på en markerad ruta om det senare behövs, inte som färgkodning.
-14. Klubbens märke och namn **uppe till vänster**, klickbart, med en meny för att byta klubb och lag. "Säsong 2026/27" som liten etikett uppe till höger.
-15. Material-listan under korten. Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
-16. Mörkt och ljust läge.
+14. Rubriken **Handbollssviten** i Outfit. **Tröjbakgrunden (`bakgrund.jpg`) ligger kvar**, tonad med papper i ljust och med grafit i mörkt.
+15. Numrerade kort utan ikoner och utan färgkodning, med en ojämn indelning (två stora kort överst, därefter tre i olika bredd, Matchanalys som en smal rad). **Ingen "Senast öppnad"-ruta.** Orange accent bara på en markerad ruta om det senare behövs, inte som färgkodning.
+16. Klubbens märke och namn **uppe till vänster**, klickbart, med en meny för att byta klubb och lag. "Säsong 2026/27" som liten etikett uppe till höger.
+17. Material-listan under korten. Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
+18. Mörkt och ljust läge.
 
 ## 2. Gemensam profil
 
@@ -40,6 +42,8 @@ Det här ersätter första versionen av förslaget i `CLAUDE.md` (en profil med 
 - **Klubb:** namn, logga och färg. Loggan förminskas till högst 256 px.
 - **Lag:** varje lag hör till en klubb och har namn och ålderskull (till exempel P12, P14).
 - **Aktiva lag:** profilen håller en lista med klubbens lag och vilka som är aktiva. Det aktiva laget (eller lagen) styr vilket lag apparna visar. Det här gäller **alla apparna**, inte bara Tracker.
+- **Klubbnamn och logga följer profilen** (beslutat 2026-12-01). När en profil finns visar alla appar profilens klubbnamn och logga, och appens eget sparade namn och egen logga används inte för visning. Inget raderas och det som redan är sparat ändras inte bakåt (till exempel namnet på tidigare skrivna PDF:er och exporter). Saknas profilen används appens egna värden, som i dag.
+- **Lagväljaren:** ålderskullen väljs i namnskylten i varje app, bland klubbens lag i profilen.
 - **Startsidan** skapar, byter och redigerar klubben och lagen.
 - **Apparna** läser profilen vid start. Finns den hoppar de över sin egen inloggnings- eller välkomstruta. Saknas den fungerar de som i dag, så att de förblir fristående.
 - **Datan** ligger kvar i varje apps egen databas (`handball_gk`, `teambuilder`, `handball_playbook`, `match_summary`, och PracticePlanners `localStorage`). Bara profilen delas.
@@ -59,10 +63,10 @@ Det här ersätter första versionen av förslaget i `CLAUDE.md` (en profil med 
 
 ## 3. Öppna frågor
 
-1. **Konflikter vid första mötet.** Tracker kan till exempel ha klubben "Exempel IF P14" med egen logga, Teambuilder trupp "P12 Grupper", och profilen klubben "Lugi HF". Vilket namn och vilken logga ska en app visa, och vad händer med det den redan har sparat? **Förslag:** aldrig tyst överskrivning. Första gången en app ser en profil som skiljer sig från det den har frågar den en gång: använd profilen, eller behåll appens eget. Inget raderas, och namnet som redan finns i sparad data (PDF:er, exporter) ändras inte bakåt.
+1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?
 2. **Hur Trackers poster blir lag.** Ska varje `clubs[]`-post bli ett lag i profilen, och hur väljs klubben när posterna har olika namn?
 3. **Profilens exakta format** och nyckel (se förslaget ovan).
-4. **Hur ett lag blir aktivt:** ett åt gången, eller flera samtidigt.
+4. **Gäller lagvalet i alla appar eller per app?** Förslag: ett aktivt lag i taget som delas av alla appar, så att ett byte i en app slår igenom i de andra. Alternativt väljer varje app sitt eget lag.
 
 ## 4. Tidsuppskattning
 

@@ -20,6 +20,8 @@ Reglerna som redan gäller står kvar i `CLAUDE.md`: kompendiet och dess systers
 ### Namnskylt
 
 9. **Samma namnskylt i alla appar:** klubbens uppladdade logga ovanför appens tvåtoniga namn (första halvan i textfärg, andra i accent), med en liten undertitel. Teambuilder har redan skylten, utan logga.
+    **Namnen i skylten** (första halvan i textfärg, andra i accent): **GOALKEEPER|TRACKER** (ett ord, tidigare "Handboll Tracker"), **TEAM|BUILDER**, **PLAY|BOOK**, **PRACTICE|PLANNER** och **MATCH|ANALYS**. Undertitlarna i mockupen var MÅLVAKTSSTATISTIK, LAGINDELNING, SPELMÖNSTER, TRÄNINGSPLANERING och MATCHRAPPORTER (platshållare). GOALKEEPERTRACKER är det längsta namnet och sätts i något mindre typstorlek (17 px mot 21 px) för att få plats i menyn.
+    **Att byta namn i Tracker** berör hur appen visar sig: sidans titel, `manifest.json`, hjälpen och manualen (Tracker-manualens mall `manualer/tracker_html.cjs`). Appens adress och filnamn ändras inte (`handball_g_trk_ipad.html`, repot), eftersom lagringen är knuten till adressen.
 10. **Playbook:** skylten ligger i den dolda menyn. Dessutom ett litet märke (klubbens logga) bredvid hamburgaren i verktygsraden, så att klubben syns när menyn är stängd.
 11. Saknas logga i profilen visas bara namnet. En liten platshållare kan bjuda in till att lägga till en.
 12. **Ålderskull under skylten:** under klubbens logga och appens namn finns en väljare för ålderskull (lag, till exempel P12 eller P14), som listar klubbens lag ur profilen. Valet byter vilket lag appen visar.

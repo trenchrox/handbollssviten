@@ -32,6 +32,7 @@ Reglerna som redan gäller står kvar i `CLAUDE.md`: kompendiet och dess systers
 14. Rubriken **Handbollssviten** i Outfit. **Tröjbakgrunden (`bakgrund.jpg`) ligger kvar**, tonad med papper i ljust och med grafit i mörkt.
 15. Numrerade kort utan ikoner och utan färgkodning, med en ojämn indelning (två stora kort överst, därefter tre i olika bredd, Matchanalys som en smal rad). **Ingen "Senast öppnad"-ruta.** Orange accent bara på en markerad ruta om det senare behövs, inte som färgkodning.
 16. Klubbens märke och namn **uppe till vänster**, klickbart, med en meny för att byta klubb och lag. "Säsong 2026/27" som liten etikett uppe till höger.
+    Startsidans kort för Tracker heter **Goalkeepertracker** (ett ord), som appen.
 17. Material-listan under korten. Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
 18. Mörkt och ljust läge.
 

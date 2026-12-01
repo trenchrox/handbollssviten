@@ -1,0 +1,122 @@
+# Ny design och gemensam profil: beslut och plan
+
+Status: **beslutat 2026-12-01, inget är byggt i apparna än.** Mockuparna som beslutet bygger på gjordes i en session och finns inte i repot. Det som behövs för att göra om dem står under "Värden att återskapa".
+
+Reglerna som redan gäller står kvar i `CLAUDE.md`: kompendiet och dess systersidor (`utespelare.html`, `korskorning.html`) är LUGI:s designmall och ändras aldrig. Allt nedan gäller bara apparna och startsidan.
+
+## 1. Beslutade ändringar
+
+### Utseende (alla appar och startsidan)
+
+1. **Typsnitt:** Outfit, vikt 600, på rubriker och stora siffror. Storleken blir ungefär 82 % av dagens (Outfit är bredare än Big Shoulders). Brödtexten är oförändrad: Instrument Sans.
+2. **Ljust läge:** pappersfärg i stället för vitt och kallgrått.
+3. **Mörkt läge:** grafitgrått i stället för svart.
+4. **En enda accent i alla appar:** bärnsten. Färgkodningen per app (gult, blått, grönt, turkost, lila) tas bort. **Statusfärger behålls** där de betyder något: grönt för räddning, rött för mål, grönt och gult för planerat och påbörjat i PracticePlanner. **Färgerna på etiketter i Teambuilder behålls** (nivåprickar och MÅLVAKT).
+5. **Inga effekter:** inga skuggor, inget sken, ingen oskärpa, platta bakgrunder. **Animationer och övergångar rörs inte.**
+6. **Neonig heatmap i Tracker**, på den gamla skalan 0–100 %: rosa-rött vid 0 %, neongult vid 50 % och neongrönt vid 100 %, med svart fet text, utan sken. Samma färger på staplarna ("Räddning % per skottläge" och "per motståndare") och i PDF-exporten. PDF-staplarna får en tunn mörk kant så att det gula syns mot vitt papper. Den vita ramen runt heatmappen i mörkt läge är Trackers egen design och behålls.
+7. **Ljust läge i Matchanalys.** Appen har bara mörkt i dag, och får nu båda lägena.
+8. **Tema (mörkt och ljust) följer apparna:** valet ligger kvar i varje app och flyttas inte in i profilen.
+
+### Namnskylt
+
+9. **Samma namnskylt i alla appar:** klubbens uppladdade logga ovanför appens tvåtoniga namn (första halvan i textfärg, andra i accent), med en liten undertitel. Teambuilder har redan skylten, utan logga.
+10. **Playbook:** skylten ligger i den dolda menyn. Dessutom ett litet märke (klubbens logga) bredvid hamburgaren i verktygsraden, så att klubben syns när menyn är stängd.
+11. Saknas logga i profilen visas bara namnet. En liten platshållare kan bjuda in till att lägga till en.
+
+### Startsidan
+
+12. Rubriken **Handbollssviten** i Outfit. **Tröjbakgrunden (`bakgrund.jpg`) ligger kvar**, tonad med papper i ljust och med grafit i mörkt.
+13. Numrerade kort utan ikoner och utan färgkodning, med en ojämn indelning (två stora kort överst, därefter tre i olika bredd, Matchanalys som en smal rad). **Ingen "Senast öppnad"-ruta.** Orange accent bara på en markerad ruta om det senare behövs, inte som färgkodning.
+14. Klubbens märke och namn **uppe till vänster**, klickbart, med en meny för att byta klubb och lag. "Säsong 2026/27" som liten etikett uppe till höger.
+15. Material-listan under korten. Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
+16. Mörkt och ljust läge.
+
+## 2. Gemensam profil
+
+Det här ersätter första versionen av förslaget i `CLAUDE.md` (en profil med ett lag).
+
+**Modell: en profil per klubb, och klubben kan ha många lag.**
+
+- **Klubb:** namn, logga och färg. Loggan förminskas till högst 256 px.
+- **Lag:** varje lag hör till en klubb och har namn och ålderskull (till exempel P12, P14).
+- **Aktiva lag:** profilen håller en lista med klubbens lag och vilka som är aktiva. Det aktiva laget (eller lagen) styr vilket lag apparna visar. Det här gäller **alla apparna**, inte bara Tracker.
+- **Startsidan** skapar, byter och redigerar klubben och lagen.
+- **Apparna** läser profilen vid start. Finns den hoppar de över sin egen inloggnings- eller välkomstruta. Saknas den fungerar de som i dag, så att de förblir fristående.
+- **Datan** ligger kvar i varje apps egen databas (`handball_gk`, `teambuilder`, `handball_playbook`, `match_summary`, och PracticePlanners `localStorage`). Bara profilen delas.
+- **Lagring:** `localStorage`, nyckel `svit_session`, på samma adress som apparna. **Formatet är inte bestämt.** Förslag: `{ version, klubb: { id, namn, logga?, farg? }, lag: [{ id, namn, aldersgrupp }], aktiva: [lagId] }`.
+- **Integritet:** profilen innehåller **bara klubbnamn, logga, färg, lagnamn och ålderskull**. Aldrig något om spelare. Teambuilders bedömningar, PIN och spelarsamtal stannar i Teambuilder.
+- **iPad:** inte en prioritet nu, appen används primärt på dator. Frågan om installerade appar med egen lagring får vänta.
+
+**Per app, vad som behöver avgöras eller göras:**
+
+| App | Idag | Vid införandet |
+|---|---|---|
+| Tracker | `clubs[]`, varje post har namn, logga och ålderskull och motsvarar i praktiken ett lag | Varje post kopplas till ett lag i profilen utan att något tappas. Lista med aktiva lag. |
+| Teambuilder | En trupp med `squadName` och `logo` | Profilen fyller i dem. `onboarded` blir sann när en profil finns. |
+| Matchanalys | Har `lagId` och en sessionsmodul (`session.aktuelltLag()`) | Minsta ändringen: sessionsmodulen läser profilen. |
+| PracticePlanner | Pass utan `lagId` | Befintliga pass kopplas till profilen första gången. Exporter märks med `lagId`, och äldre filer utan det måste fortfarande gå att läsa. |
+| Playbook | Ingen profil | Visar logga i menyn och bredvid hamburgaren. Ingen data knyts till profilen. |
+
+## 3. Öppna frågor
+
+1. **Konflikter vid första mötet.** Tracker kan till exempel ha klubben "Exempel IF P14" med egen logga, Teambuilder trupp "P12 Grupper", och profilen klubben "Lugi HF". Vilket namn och vilken logga ska en app visa, och vad händer med det den redan har sparat? **Förslag:** aldrig tyst överskrivning. Första gången en app ser en profil som skiljer sig från det den har frågar den en gång: använd profilen, eller behåll appens eget. Inget raderas, och namnet som redan finns i sparad data (PDF:er, exporter) ändras inte bakåt.
+2. **Hur Trackers poster blir lag.** Ska varje `clubs[]`-post bli ett lag i profilen, och hur väljs klubben när posterna har olika namn?
+3. **Profilens exakta format** och nyckel (se förslaget ovan).
+4. **Hur ett lag blir aktivt:** ett åt gången, eller flera samtidigt.
+
+## 4. Tidsuppskattning
+
+Grova uppskattningar av arbetet, inte kalendertid. Varje push kräver ett ja. Jag har inte mätt tiderna per app, förutom Outfit-testet, så de kan skilja åt.
+
+| Del | Uppskattning |
+|---|---|
+| Startsidan: ny design, märke och klubb- och lagmeny | 1–2 timmar |
+| Typsnitt, färger, accent och inga effekter, per app (Tracker 1–1,5, Teambuilder 1, Playbook 1, PracticePlanner 0,75, Matchanalys 1) | 5–6 timmar |
+| **Ljust läge i Matchanalys** (ny) | 1–1,5 timmar |
+| Neon i Tracker (heatmap, staplar, PDF) | ca 1 timme |
+| Namnskylt med logga i alla appar, plus märket i Playbook | 2–3 timmar |
+| Profilen med klubb och flera lag: Tracker 2–3, Teambuilder 1,5–2, PracticePlanner 1–2, Matchanalys 1, Playbook 0–0,5. Skapa, byta och redigera klubb och lag på startsidan 2–3 | 8–11 timmar |
+| Manualer, CLAUDE.md, versioner, tester och pushar | 2–3 timmar |
+| **Totalt** | **ungefär 20–28 timmar** |
+
+Mest osäkert är profilen: Trackers poster, att befintlig data ska tas över, och att Teambuilders testsviter måste fortsätta gå gröna.
+
+**Förslag på ordning:** utseendet först, per app (ingen data berörs). Därefter profilen: Matchanalys och PracticePlanner först, Teambuilder, Playbook, och Tracker sist. Beslutet är att utseendet och profilen införs samtidigt, så ordningen kan justeras.
+
+## 5. Vid införandet
+
+- **Versioner:** varje app höjer versionen enligt sina egna regler. Teambuilder räknar hela steg, de andra andra siffran.
+- **Manualerna** behöver nya skärmbilder: Tracker, PracticePlanner, Matchanalys, Playbook och Teambuilder. De byggs om (se `Manualer` i `CLAUDE.md`).
+- **Teambuilder och Matchanalys** är genererade filer. Ändra i källfilerna (`src/`) och bygg om, redigera aldrig de byggda filerna.
+- **Typsnittsfilerna** bäddas in som woff2 (latin-delmängd, ca 14 kB per vikt), eftersom apparna ska fungera utan nätet.
+- Kör Teambuilders testsviter före en push.
+
+## 6. Värden att återskapa
+
+Färgerna är de som användes i mockuparna.
+
+**Ljust läge (papper):** bakgrund `#f1eee4`, kort `#faf8f1`, nästlade ytor `#ebe7db`, `#e0dccf`, sidomeny `#f6f3ea`, text `#12161b`, dämpad text `#5f635f`, linjer `rgba(18,22,27,0.11)`.
+
+**Mörkt läge (grafit):** bakgrund `#232427`, kort `#2d2e32`, nästlade ytor `#38393e`, `#44454b`, sidomeny `#1e1f22`, linjer `rgba(255,255,255,0.10)`, dämpad text `#a4a5ab`.
+
+**Accent (bärnsten):** `#fcab00` som fyllning och i mörkt läge. Text och markeringar i ljust läge: `#a86f00` (bärnsten på papper har bara kontrast 1,6, den mörkare nyansen 3,7). Text på bärnstensfylld yta: `#1f2505`.
+
+**Paletten som accenten kommer ur** (uppskattad ur bild): mörk oliv `#333d09`, grön `#4f7d22`, gul `#fbd85d`, bärnsten `#fcad00`, blålila `#9fb1db`.
+
+**Neonskalan** (rött vid 0 %, gult vid 50 %, grönt vid 100 %):
+
+```js
+function neonRGB(pct){
+  const t = Math.max(0, Math.min(1, pct / 100));
+  const A = [255,36,92], M = [255,238,0], G = [40,255,90];
+  const mix = (a,b,u) => a.map((v,i) => Math.round(v + (b[i]-v)*u));
+  return (t < .5 ? mix(A,M,t*2) : mix(M,G,(t-.5)*2)).join(',');
+}
+// bakgrund: `rgb(${neonRGB(pct)})`, text #0a0a0a
+```
+
+**Inga effekter:** `box-shadow`, `text-shadow`, `backdrop-filter` och toningar tas bort i alla appar, och `--shadow` sätts till `none`.
+
+**Typsnitt:** Outfit 600 (`@fontsource/outfit`, latin). Hämtat från Google Fonts-paketet, öppen licens. Outfit gjordes ungefär 18 % mindre än Big Shoulders i testet (`size-adjust: 82%`), och rubrikstorlekarna kan finjusteras per ställe.
+
+**Vad testades:** startsidan, PracticePlanners översikt och planering, Trackers målvaktsvy och matchvy, Teambuilders trupp och träning, Playbooks rityta och Matchanalys start och inställningar. Teambuilders spelarsamtal och cup, Playbooks mönsterbank, Matchanalys granskning och hur det ser ut på stående iPad provades inte.

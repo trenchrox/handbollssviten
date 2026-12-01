@@ -45,9 +45,9 @@ Typsnittsbyten (till exempel nya rubriktypsnitt) gäller bara apparna och starts
 - Profil: Trackers `clubs` är en egen lagmodell. Teambuilders `squadName`/`logo` och Trackers klubbnamn/logga är separata kopior av samma sak, utan koppling.
 - Onboarding: Trackers `#login` täcker hela skärmen tills profil finns. Teambuilders `#welcome` visas om `root.onboarded` är falsk. Delar apparna ett skal måste en gemensam ingång avgöra vilken som gäller.
 
-## Förslag: gemensam profil (inte beslutat)
+## Förslag: gemensam profil (delvis beslutat)
 
-Status: förslag. Inget av detta är byggt, och inget i apparna ska ändras förrän det är beslutat.
+Status: **delvis beslutat 2026-12-01**, se `Designbeslut_och_plan.md`. Det som gäller nu: en profil per klubb, klubben kan ha många lag, listan med aktiva lag gäller alla appar, och temat (mörkt och ljust) följer apparna. Förslaget nedan är den första versionen (ett lag, `lagId`) och är delvis ersatt: läs `Designbeslut_och_plan.md` först. Inget av detta är byggt, och inget i apparna ska ändras förrän beslutet införs.
 
 ### Mål
 Man skapar eller väljer sitt lag en gång, på startsidan, och apparna använder det i stället för att var och en frågar efter lagnamn och logga. Det är ingen riktig inloggning: ingen kontrollerar vem man är.
@@ -87,6 +87,8 @@ Alla appar ligger på samma origin (`trenchrox.github.io`) och delar därför `l
 5. Varje app får en ny version enligt sina egna versionsregler, och ändringen provas i en webbläsare och på en iPad.
 
 ## Beslut: rubriktypsnitt Outfit (införs senare)
+
+Hela den nya designen (typsnitt, färger, accent, neon, namnskylt, startsida) och den gemensamma profilen är nedskrivna i `Designbeslut_och_plan.md`, med beslut, öppna frågor och tidsuppskattning.
 
 Big Shoulders upplevs som tungt och klumpigt. Valt som ersättare för rubriker och stora siffror: **Outfit**, vikt 600 (jämfört med Sen, Plus Jakarta Sans, DM Sans och Manrope; å, ä och ö finns i alla). Brödtexten är oförändrad (Instrument Sans).
 

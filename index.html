@@ -126,6 +126,13 @@
   .tema { margin: 8px 0 0; padding: 4px 8px; font: inherit; font-size: 13px; color: var(--ink-dim); background: none; border: 0; text-decoration: underline; cursor: pointer; }
   .tema:hover { color: var(--ink); }
   .tema:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .barn { margin: 36px 0 0; padding: 22px 24px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+  .barn h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.01em; }
+  .barn p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); }
+  .barn ul { margin: 0 0 10px; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); }
+  .barn li { margin-bottom: 4px; }
+  .barn p:last-child { margin-bottom: 0; }
+  .barn b { color: var(--ink); }
   footer { text-align: center; color: var(--ink-dim); font-size: 13px; margin-top: 28px; }
 </style>
 </head>
@@ -221,6 +228,22 @@
       <span class="desc">Träna utespelare och målvakter tillsammans: övningar där båda får något ut av det, och ett förslag på gemensamt pass.</span>
     </a>
   </nav>
+
+  <section class="barn" aria-labelledby="barn-rubrik">
+    <h2 id="barn-rubrik">Vi arbetar med barn: personuppgifter och GDPR</h2>
+    <p>Appar och material här används i barn- och ungdomsidrott. <b>Barn är inte elitidrottare.</b> Idrotten ska vara trygg, rolig och lärorik, och det som skrivs ner om ett barn ska hjälpa barnet att utvecklas, inte stämpla det.</p>
+    <p><b>Datan ligger bara på din enhet.</b> Apparna har inget konto och ingen server, och ingenting skickas till oss eller någon annan. Det betyder också att <b>ni som klubb och tränare själva ansvarar för uppgifterna</b>: vem som får se enheten, vem som får backupfilerna och när de raderas.</p>
+    <p><b>Använd datan med omdöme och säkerhet:</b></p>
+    <ul>
+      <li>Skriv bara det som behövs för träningen. Undvik uppgifter om hälsa, familj och annat privat. Hälsouppgifter är känsliga personuppgifter enligt GDPR.</li>
+      <li>Bedömningar och statistik är underlag för tränaren, inte för att jämföra eller ranka barn inför dem själva eller andra barn.</li>
+      <li>Lås enheten med kod. Dela inte backupfiler eller utskrifter med namn och bedömningar vidare, och skicka dem inte okrypterat.</li>
+      <li>Kontrollera med klubben vilket samtycke och vilken laglig grund som gäller, och om målsman ska informeras. Det gäller särskilt namn, bilder och film på barn.</li>
+      <li>Gallra: radera uppgifter om barn som slutat eller när säsongen är över och uppgifterna inte behövs längre. Barn och målsmän har rätt att få veta vad som finns om dem och att få det raderat.</li>
+      <li>Lägg aldrig namn, bilder eller filmer på barn i det publika repot eller på öppna webbsidor.</li>
+    </ul>
+    <p>Texten är en påminnelse, inte juridisk rådgivning. Vid frågor, kontakta klubbens dataskyddsansvariga eller idrottsförbundet.</p>
+  </section>
 
   <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span><br><button type="button" class="tema" id="temaBtn">Mörkt läge</button></footer>
 </main>

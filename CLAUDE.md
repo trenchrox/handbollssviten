@@ -23,7 +23,7 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.2 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Startsidan | 2.3 | `index.html`, `APP_VERSION` (visas längst ner) |
 | Tracker | 2.3 | `handball_g_trk_ipad.html`, `APP_VERSION` |
 | Teambuilder | 2.2 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
 | Playbook | 2.2 | `playbook.html`, `APP_VERSION` |
@@ -156,7 +156,7 @@ Kapitlet "Träna hemma" skrivs inte ut från sidan. Det finns en länk i menyn (
 
 ## Utespelare: Grunder och skott, och Korskörning
 
-Startsidan är delad i två grupper med en linje emellan: överst apparna som kort (Tracker, Teambuilder, Playbook, PracticePlanner, och därunder Matchanalys och Videoanalys, som är utgråade tills de är klara, och Manualer på en egen rad), och under rubriken **Inlärningsmaterial** en enkel lista utan ikoner med målvaktskompendiet, Grunder och skott och Korskörning.
+Startsidan är delad i två grupper med en linje emellan: överst verktygen som kort (på startsidan heter de verktyg, inte appar) (Tracker, Teambuilder, Playbook, PracticePlanner, och därunder Matchanalys och Videoanalys, som är utgråade tills de är klara, och Manualer på en egen rad), och under rubriken **Inlärningsmaterial** en enkel lista utan ikoner med målvaktskompendiet, Grunder och skott och Korskörning.
 
 - **Ljust läge på startsidan:** ljust (pappersfärg) är standard. Knappen längst ner växlar till mörkt, valet sparas i `localStorage` under `startsidan.tema` (`morkt`/`ljust`). Mörkt läge är klassen `morkt` på `<html>`.
 - **Grunder och skott** (`utespelare.html`) ser ut som målvaktskompendiet (samma vänsterspalt, kapitelark, kort och typsnitt) och har handbokens innehåll som riktig HTML: Introduktion, 1 Grunder, 2 Skotteknik, 3 Fart i spelet, Rebounder, 4 Övningsbank (34 övningskort) och Träna hemma. Bilderna ligger inbäddade. I vänsterspalten finns **Hem**, **Ladda ner PDF** (`Grunder_och_skott_utespelare.pdf`, v3, 27 sidor, gjord av klubben, utan löpskott) och länk till Korskörning. Sidan är handunderhållen HTML härledd ur PDF:en: byts PDF:en måste texten i `utespelare.html` uppdateras med. `utespelare_omslag.webp` används inte längre.

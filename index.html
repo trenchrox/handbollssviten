@@ -149,10 +149,10 @@
       <div class="lagval" id="profilLagval" role="radiogroup" aria-label="Aktivt lag"></div>
       <button type="button" class="profil-edit" id="profilEdit" aria-haspopup="dialog">Redigera profil</button>
     </div>
-    <p>Välj app</p>
+    <p>Välj verktyg</p>
   </header>
 
-  <nav class="grid" aria-label="Appar">
+  <nav class="grid" aria-label="Verktyg">
     <a class="card" style="--c: #ffd60a" href="https://trenchrox.github.io/handball_g_trk/handball_g_trk_ipad.html">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -220,7 +220,7 @@
         </svg>
       </span>
       <span class="name">Manualer</span>
-      <span class="desc">Guider för alla apparna som PDF.</span>
+      <span class="desc">Guider för alla verktygen som PDF.</span>
     </a>
   </nav>
 
@@ -258,13 +258,13 @@
     </div>
   </section>
 
-  <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span><br><button type="button" class="tema" id="temaBtn">Mörkt läge</button></footer>
+  <footer>Verktygen fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span><br><button type="button" class="tema" id="temaBtn">Mörkt läge</button></footer>
 </main>
 
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
   <form id="profilForm" novalidate>
     <h2 id="profilTitel">Skapa klubbens profil</h2>
-    <p class="lead" id="profilLead">Profilen delas av alla appar på den här enheten, så att du slipper fylla i klubb och lag i varje app. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten. Det lag du väljer på startsidan är det som visas i apparna.</p>
+    <p class="lead" id="profilLead">Profilen delas av alla verktyg på den här enheten, så att du slipper fylla i klubb och lag i varje verktyg. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten. Det lag du väljer på startsidan är det som visas i verktygen.</p>
     <label class="l" for="pfKlubb">Klubbnamn</label>
     <input type="text" id="pfKlubb" maxlength="60" autocomplete="off" placeholder="Till exempel Lugi HF">
     <label class="l" for="pfLogga">Klubbens logga (valfri)</label>
@@ -279,7 +279,7 @@
   </form>
 </dialog>
 <script>
-const APP_VERSION = '2.2';   // enda stället att ändra startsidans version på
+const APP_VERSION = '2.3';   // enda stället att ändra startsidans version på
 document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VERSION;
 (function () {
   var rot = document.documentElement, knapp = document.getElementById('temaBtn'), tc = document.querySelector('meta[name="theme-color"]');

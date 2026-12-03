@@ -128,6 +128,57 @@ Tillagt 2026-12-03. Tiden finns inte just nu, så det här är en plan att ta up
 
 **Tid:** ungefär 3–5 timmar för de två apparna tillsammans, inklusive tester, handbok och schema. Varje push kräver ett ja.
 
+## 2e. Teambuilder: gradering och algoritm (beslut och att göra)
+
+Tillagt 2026-12-03. **Inget är ändrat i Teambuilder.** Det här är beslut och en planerad liten ändring, plus en förklaring av hur indelningen fungerar så att den finns kvar.
+
+### Beslut om graderingsskalan
+
+- **Graderingen behåller skalan 1–10.** Försvaret behåller 1–5.
+- **Finare steg (till exempel halva poäng) avvisades.** Algoritmen räknar på gruppernas snitt, och snittet av sex eller sju spelare blir ändå ett decimaltal, så finare steg på varje spelare ger nästan ingen jämnare indelning. En tränares bedömning är sällan säkrare än ett eller två steg, så halva poäng ger en falsk känsla av precision och tar längre tid att sätta. Handboken säger redan att det är skillnaden mellan en 3:a och en 8:a som gör lagen jämna, inte skillnaden mellan 6 och 7.
+- **Att gå tillbaka till 1–5 avvisades.** Appen hade 1–5 en gång och gick medvetet till 1–10 (`DATA_VERSION` 2, gamla värden fördubblades i `normalizeRoot`). Att gå tillbaka betyder att runda ihop värden, och det går inte att ångra, vilket bryter mot regeln att en migrering aldrig får tappa något en användare har lagt in. Med fem steg blir dessutom fler spelare lika, och balansindikatorns gräns (OK vid högst 1,0) måste göras om.
+
+### Att göra: ankartexter under graderingsknapparna
+
+Om svårigheten är att välja mellan tio steg ska valet göras enklare utan att siffrorna ändras. **Förslag:** en liten text under knapparna med ankarpunkter, till exempel "1–3 behöver mest stöd, 4–7 mitten, 8–10 starkast". Formuleringen är inte bestämd.
+
+- Gäller graderingen i spelardialogen (under **Bedömning**) och i fliken **Nivåer** (`lvlpick` och `lvlrow2` i `src/app.js`). Försvarets 1–5 kan få motsvarande text om det behövs.
+- Rör ingen data och inget i algoritmen. Ingen `DATA_VERSION`-höjning.
+- Texten får aldrig visas utanför PIN-skyddet, eftersom bedömningarna aldrig får synas i resultat, utskrifter eller exporter.
+- Kräver ny version (2.1), post i `CHANGELOG.md`, ett omskrivet stycke i handboken (avsnitt 5, "Bedömningar bakom PIN") med ny PDF, och att testsviterna går gröna.
+- Tid: ungefär 1 timme.
+
+### Så delar algoritmen in lag (referens, `computeDivision` i `src/app.js`)
+
+Fyra steg:
+1. Låsta spelare (par och trior) slås ihop till enheter som alltid hamnar i samma grupp.
+2. Målvakterna läggs först, en per grupp så länge de räcker (grupper med färre målvakter först, därefter starkast först). Det enda undantaget är låsta målvaktspar.
+3. Resten delas ut som en orm (bäst, näst bäst, och tillbaka åt andra hållet) med en kapacitetsgräns per grupp. Är "jämna nivåer" av delas spelarna ut slumpmässigt.
+4. Upp till **4 000 slumpade byten** av två spelare mellan två grupper. Ett byte behålls om poängsumman sjunker (eller är lika, med 25 % chans), annars ångras det. Resultatet kan därför skilja lite varje gång, och **Dela om** ger en ny variant.
+
+Poängsumman (lägre är bättre):
+
+| Vad | Straff eller bonus |
+|---|---|
+| Ett låst par som hamnar isär | 1 000 000 |
+| En grupp utan målvakt (när målvakter finns att fördela) | 20 000 per grupp |
+| Ojämn nivå | 800 × (gruppens snitt − totalsnittet) i kvadrat, summerat |
+| Ojämnt försvar | samma som nivån, på skalan 1–5 |
+| För många på samma position | 250 per spelare över "rättvist antal" (`ceil(totalt / antal grupper)`) |
+| Ojämnt antal vänsterhänta | 180 per spelare från lika fördelning |
+| "Bra tillsammans"-par i samma grupp | −150 |
+| "Sprid"-par i samma grupp | +400 |
+| Spelade ihop senast (om "variera" är på) | 60 per par |
+
+Gränsvärden och skalor:
+- **Gradering** 1–10, utan värde räknas **5,5**. **Försvar** 1–5, utan värde räknas **3**.
+- **Antal grupper:** minst 2. Knapparna är 2, 3 och 4, "Eget" tillåter 2–12, "Grupper om …" räknar antalet ur önskad storlek. Cuper: 2–8 lag.
+- **Gruppstorlek:** n spelare på T grupper ger `n/T` avrundat nedåt eller en spelare till (utom när låsta grupper tvingar annat).
+- **Balansindikatorn** (kräver PIN) visar OK vid skillnad mellan högsta och lägsta gruppsnitt på **högst 1,0** (nivå) och **högst 0,5** (försvar).
+- **Förvalda parametrar:** nivå, målvakt, position, relationer och försvar på. Vänsterhänta och "variera mot förra gången" av.
+
+Det mesta av detta står redan i handboken. Förklaringen här är en kompakt version med själva siffrorna, som handboken inte har.
+
 ## 3. Öppna frågor
 
 1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?

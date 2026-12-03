@@ -96,6 +96,38 @@ Exempel som gäller nu: **Tracker har två lag (F2010 och F2014) och Teambuilder
 - **Backup först:** innan en app kopplar något ska den erbjuda att exportera en backup.
 - Att bestämma senare: om PracticePlanners egna övningar och Playbooks mönsterbank är gemensamma för klubben (förslag) eller per lag.
 
+## 2d. Nästa steg: koppla PracticePlanner och Teambuilder (planerat, inte påbörjat)
+
+Tillagt 2026-12-03. Tiden finns inte just nu, så det här är en plan att ta upp senare. Båda repona var rena och uppdaterade vid planeringen (PracticePlanner v1.6, Teambuilder v20).
+
+**Varför de två först:** de hänger ihop genom träningsgrupperna. Teambuilders gruppexport (`handbollssviten/groups@1`) har ett fält `teamId` som idag alltid är `null` (`src/app.js`, vid raden som bygger `groups`), och PracticePlanner läser det vid import. Kopplas båda till profilen kan en grupp följa med till rätt lag.
+
+**Ordning för kopplingen i alla appar:** PracticePlanner och Teambuilder först, därefter Matchanalys (minsta ändringen, har redan `lagId`), Playbook, och Tracker sist.
+
+**Gemensamt:**
+- Apparna läser `svit_session` och skriver aldrig till den. Bara startsidan ändrar profilen. Finns ingen profil fungerar appen som idag.
+- Befintlig data får ett **nytt valfritt fält** med lagets `team_`-id. Inget tas bort och inget flyttas.
+- **Backup först:** innan en app kopplar något erbjuder den att exportera en backup.
+- En liten markering i menyn visar kopplingen: logga, klubbnamn och aktivt lag. Resten av designen rörs inte i det steget.
+- Oklart val är alltid en synlig fråga, aldrig en tyst gissning.
+
+**PracticePlanner (v1.6 → v1.7):**
+- Befintliga pass och säsonger saknar lag. Första gången en profil finns frågar appen "Vilket lag hör de till?", med det aktiva laget förvalt.
+- Pass och säsonger visas för aktivt lag, och nya får det lagets id.
+- Egna övningar är gemensamma för klubben. Träningsgrupper från Teambuilder följer sitt `teamId`.
+- Exporten märks med lagets id, och äldre filer utan det ska fortfarande kunna läsas. Hur en fil med ett annat lag än det aktiva ska behandlas vid import är inte bestämt.
+
+**Teambuilder (v20 → v21):**
+- Truppen kopplas till ett lag (exemplet F2014), som en fråga första gången.
+- Välkomstrutan hoppas över på en tom enhet när en profil finns. Klubbnamn och logga kommer från profilen.
+- Gruppexporten får `teamId` satt till lagets id.
+- **Öppet beslut:** när aktivt lag inte är truppens lag (till exempel F2010 aktivt men truppen är F2014). **Förslag: blockera**, alltså visa att truppen hör till F2014 och länka till startsidan, med datan orörd. Alternativet är en banderoll som låter en jobba vidare, men det kan göra att spelare läggs in i fel lag.
+- Kräver `CHANGELOG`, ett omskrivet avsnitt i `docs/handbok.html` med ny PDF (`node docs/make_pdf.js v21`), en ny testsvit och att de befintliga går gröna. Det är en genererad fil: ändra i `src/` och bygg om. Ingen `DATA_VERSION`-höjning behövs (valfritt fält), men det ska kontrolleras mot `normalizeRoot`.
+
+**`suite-schema.md`** ska få de nya valfria fälten (`lagId` på pass och säsonger, `teamId` i gruppexporten) i **alla sex kopior** samtidigt.
+
+**Tid:** ungefär 3–5 timmar för de två apparna tillsammans, inklusive tester, handbok och schema. Varje push kräver ett ja.
+
 ## 3. Öppna frågor
 
 1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?
@@ -120,7 +152,7 @@ Grova uppskattningar av arbetet, inte kalendertid. Varje push kräver ett ja. Ja
 
 Mest osäkert är profilen: Trackers poster, att befintlig data ska tas över, och att Teambuilders testsviter måste fortsätta gå gröna.
 
-**Förslag på ordning:** utseendet först, per app (ingen data berörs). Därefter profilen: Matchanalys och PracticePlanner först, Teambuilder, Playbook, och Tracker sist. Beslutet är att utseendet och profilen införs samtidigt, så ordningen kan justeras.
+**Förslag på ordning:** utseendet först, per app (ingen data berörs). Därefter profilen: PracticePlanner och Teambuilder först (se avsnitt 2d), sedan Matchanalys, Playbook, och Tracker sist. Beslutet är att utseendet och profilen införs samtidigt, så ordningen kan justeras.
 
 ## 5. Vid införandet
 

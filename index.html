@@ -3,12 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f1eee4">
+<meta name="color-scheme" content="light dark">
+<script>try { if (localStorage.getItem('startsidan.tema') === 'morkt') document.documentElement.classList.add('morkt'); } catch (e) {}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Handbollssviten</title>
 <style>
   :root {
+    color-scheme: light;
+    --bg: #f1eee4;
+    --panel: #faf8f1;
+    --panel-hi: #ebe7db;
+    --line: rgba(18,22,27,0.16);
+    --ink: #12161b;
+    --ink-dim: #5c6168;
+    --accent: #ffd60a;
+    --accent-text: #8a6a00;
+    --fel: #d70015;
+    --ov: linear-gradient(180deg, rgba(241,238,228,0.72) 0%, rgba(241,238,228,0.88) 55%, rgba(241,238,228,0.96) 100%);
+  }
+  :root.morkt {
     color-scheme: dark;
     --bg: #000000;
     --panel: #1c1c1e;
@@ -16,8 +30,12 @@
     --line: #38383a;
     --ink: #ffffff;
     --ink-dim: #98989f;
-    --accent: #ffd60a;
+    --accent-text: #ffd60a;
+    --fel: #ff453a;
+    --ov: linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.7) 55%, rgba(8,8,10,0.88) 100%);
   }
+  a.card, .rad { --c-text: color-mix(in srgb, var(--c, var(--accent)) 58%, #000); }
+  :root.morkt a.card, :root.morkt .rad { --c-text: var(--c, var(--accent)); }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
   body {
@@ -28,8 +46,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh;
   }
   body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.7) 55%, rgba(8,8,10,0.88) 100%),
-      url(bakgrund.jpg) 35% 62% / cover no-repeat; }
+    background: var(--ov), url(bakgrund.jpg) 35% 62% / cover no-repeat; }
   main { width: 100%; max-width: 860px; }
   header { text-align: center; margin-bottom: 32px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -48,7 +65,7 @@
   a.card:hover { border-color: var(--c, var(--accent)); background: var(--panel-hi); }
   a.card:active { transform: scale(.98); }
   a.card:focus-visible { outline: 3px solid var(--c, var(--accent)); outline-offset: 3px; }
-  .ico { width: 52px; height: 52px; color: var(--c, var(--accent)); }
+  .ico { width: 52px; height: 52px; color: var(--c-text, var(--accent)); }
   .ico svg { width: 100%; height: 100%; display: block; }
   .skilj { border: 0; border-top: 1px solid var(--line); margin: 40px 0 28px; }
   .grupp { margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); text-align: center; }
@@ -63,7 +80,7 @@
   @media (max-width: 639px) { .rad { grid-template-columns: 1fr; gap: 4px; } }
   .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   .beta { display: inline-block; margin-left: 10px; padding: 3px 7px; vertical-align: middle;
-    border: 1px solid var(--c, var(--accent)); color: var(--c, var(--accent));
+    border: 1px solid var(--c-text, var(--accent)); color: var(--c-text, var(--accent));
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .card.disabled { opacity: .45; filter: grayscale(1); cursor: not-allowed; }
   .card.disabled:hover { border-color: var(--line); background: var(--panel); }
@@ -72,7 +89,7 @@
   /* ---------- Gemensam profil (klubb och lag) ---------- */
   .profil-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; margin: 0 auto 26px; padding: 6px 22px 6px; color: var(--ink); text-align: center; }
   .profil-chip[hidden] { display: none; }
-  .profil-chip .crest { display: flex; align-items: center; justify-content: center; flex: none; color: var(--accent); font-weight: 700; }
+  .profil-chip .crest { display: flex; align-items: center; justify-content: center; flex: none; color: var(--accent-text); font-weight: 700; }
   .profil-chip .crest.initialer { width: 104px; height: 104px; font-size: 34px; background: var(--panel-hi); border: 1px solid var(--line); }
   .profil-chip .crest img { display: block; height: 120px; width: auto; max-width: min(240px, 100%); object-fit: contain; }
   .profil-chip b { display: block; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
@@ -104,8 +121,11 @@
   .profil .lagrad input[type=radio] { width: 18px; height: 18px; accent-color: var(--accent); }
   .profil .lagrad .x { padding: 9px 11px; }
   .profil .lagnot { margin: 4px 0 0; font-size: 12px; color: var(--ink-dim); }
-  .profil .fel { margin: 14px 0 0; color: #ff453a; font-size: 14px; min-height: 1.2em; }
+  .profil .fel { margin: 14px 0 0; color: var(--fel); font-size: 14px; min-height: 1.2em; }
   .profil .knappar { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+  .tema { margin: 8px 0 0; padding: 4px 8px; font: inherit; font-size: 13px; color: var(--ink-dim); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .tema:hover { color: var(--ink); }
+  .tema:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   footer { text-align: center; color: var(--ink-dim); font-size: 13px; margin-top: 28px; }
 </style>
 </head>
@@ -202,7 +222,7 @@
     </a>
   </nav>
 
-  <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span></footer>
+  <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span><br><button type="button" class="tema" id="temaBtn">Mörkt läge</button></footer>
 </main>
 
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
@@ -225,6 +245,20 @@
 <script>
 const APP_VERSION = '2.1';   // enda stället att ändra startsidans version på
 document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VERSION;
+(function () {
+  var rot = document.documentElement, knapp = document.getElementById('temaBtn'), tc = document.querySelector('meta[name="theme-color"]');
+  function visa() {
+    var m = rot.classList.contains('morkt');
+    knapp.textContent = m ? 'Ljust läge' : 'Mörkt läge';
+    if (tc) tc.setAttribute('content', m ? '#000000' : '#f1eee4');
+  }
+  knapp.onclick = function () {
+    var m = rot.classList.toggle('morkt');
+    try { localStorage.setItem('startsidan.tema', m ? 'morkt' : 'ljust'); } catch (e) {}
+    visa();
+  };
+  visa();
+})();
 </script>
 <script>
 (function(){

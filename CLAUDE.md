@@ -24,11 +24,11 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 | Del | Version | Var den står |
 |---|---|---|
 | Startsidan | 2.1 | `index.html`, `APP_VERSION` (visas längst ner) |
-| Tracker | 2.0 | `handball_g_trk_ipad.html`, `APP_VERSION` |
-| Teambuilder | 2.0 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
-| Playbook | 2.0 | `playbook.html`, `APP_VERSION` |
-| PracticePlanner | 2.0 | `practiceplanner.html`, `APP_VERSION` |
-| Matchanalys | 2.0 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
+| Tracker | 2.2 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Teambuilder | 2.1 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
+| Playbook | 2.1 | `playbook.html`, `APP_VERSION` |
+| PracticePlanner | 2.1 | `practiceplanner.html`, `APP_VERSION` |
+| Matchanalys | 2.1 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
 
 Manualerna anger vilken version de hör till. Byggs en ny version ska manualens versionstext följa med.
 
@@ -163,6 +163,10 @@ Startsidan är delad i två grupper med en linje emellan: överst apparna som ko
 - **Korskörning** (`korskorning.html`) är övningar där utespelare och målvakter tränar samtidigt, i samma utseende som kompendiet och Grunder och skott (vänsterspalt med **Hem**, **Ladda ner PDF** och länkar till de två handböckerna, ett kapitelark per rubrik). Texten bor i `Korskorning_utespelare_malvakter.md`. `node tools/bygg_korskorning.cjs` gör om den till `korskorning.html` och `Korskorning_utespelare_malvakter.pdf` (byggs ur sidan, A4 stående). CSS, märke, omslagsbild och skript hämtas vid bygget ur `malvaktskompendium_html_v1.html` och `utespelare.html`, så kör om skriptet när de ändras. Skriptet förstår bara det md-filen använder: rubriker, stycken, punktlistor, tabeller, fet och kursiv.
 
 Koderna i Korskörning (SK, FP, FS, HA, LK, PO, UK, SF och RE) pekar på övningar i Grunder och skott, målvaktskompendiet (Övningsbanken) och Placering i mål.
+
+## Svitbandet
+
+`svitband.js` i repots rot är källan till bandet som ligger överst i alla appar (Hem, byte mellan apparna, klubbens namn och logga ur `svit_session`, bara visning). Varje app har en kopia som eget `<script data-app="…">` längst ner i sin fil. Koden ska vara lika i alla kopior: ändra här och kopiera till Tracker, Teambuilder (`src/shell.html`, bygg om), Playbook, PracticePlanner och Matchanalys (`src/index.template.html`, bygg om). Startsidan har inget band. Lagval i bandet är inte byggt: det kräver att apparna kopplas till profilen först (se `Designbeslut_och_plan.md`). Matchanalys är utgråad i bandet tills appen är klar, som på startsidan.
 
 ## Filma övningar
 

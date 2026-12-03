@@ -50,6 +50,8 @@
   a.card:focus-visible { outline: 3px solid var(--c, var(--accent)); outline-offset: 3px; }
   .ico { width: 52px; height: 52px; color: var(--c, var(--accent)); }
   .ico svg { width: 100%; height: 100%; display: block; }
+  .skilj { border: 0; border-top: 1px solid var(--line); margin: 40px 0 28px; }
+  .grupp { margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); text-align: center; }
   .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   .beta { display: inline-block; margin-left: 10px; padding: 3px 7px; vertical-align: middle;
     border: 1px solid var(--c, var(--accent)); color: var(--c, var(--accent));
@@ -152,6 +154,21 @@
       <span class="desc">Planera träningspasset med tider, övningar och upplägg.</span>
     </a>
 
+    <div class="card disabled wide" style="--c: #c9a7ff" aria-disabled="true">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 40V8M8 40h34"/><rect x="14" y="26" width="6" height="10" rx="1"/><rect x="25" y="18" width="6" height="18" rx="1"/><rect x="36" y="10" width="6" height="26" rx="1"/>
+        </svg>
+      </span>
+      <span class="name">Matchanalys<span class="beta">Under utveckling</span></span>
+      <span class="desc">Se vad laget behöver träna på utifrån matchrapporterna.</span>
+    </div>
+  </nav>
+
+  <hr class="skilj">
+  <h2 class="grupp" id="grupp-material">Inlärningsmaterial</h2>
+
+  <nav class="grid" aria-labelledby="grupp-material">
     <a class="card" style="--c: #e0405f" href="malvaktskompendium_html_v1.html">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -161,7 +178,6 @@
       <span class="name">Målvaktskompendium</span>
       <span class="desc">Målvaktsträning för unga målvakter att läsa och ta med.</span>
     </a>
-
 
     <a class="card" style="--c: #ff9f0a" href="utespelare.html">
       <span class="ico" aria-hidden="true">
@@ -173,7 +189,7 @@
       <span class="desc">Fånga, passa och skjuta i fart. Handbok för utespelare 9–14 år.</span>
     </a>
 
-    <a class="card wide" style="--c: #f472b6" href="korskorning.html">
+    <a class="card" style="--c: #f472b6" href="korskorning.html">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 14h20l-5-5M28 14l-5 5M40 34H20l5-5M20 34l5 5"/><path d="M8 24h32" stroke-dasharray="3 5"/>
@@ -183,7 +199,7 @@
       <span class="desc">Träna utespelare och målvakter tillsammans: övningar där båda får något ut av det, och ett förslag på gemensamt pass.</span>
     </a>
 
-    <a class="card wide" style="--c: #5ac8fa" href="manualer.html">
+    <a class="card" style="--c: #5ac8fa" href="manualer.html">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 24h14M18 30h14M18 36h8"/>
@@ -192,16 +208,6 @@
       <span class="name">Manualer</span>
       <span class="desc">Guider för alla apparna som PDF.</span>
     </a>
-
-    <div class="card disabled wide" style="--c: #c9a7ff" aria-disabled="true">
-      <span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 40V8M8 40h34"/><rect x="14" y="26" width="6" height="10" rx="1"/><rect x="25" y="18" width="6" height="18" rx="1"/><rect x="36" y="10" width="6" height="26" rx="1"/>
-        </svg>
-      </span>
-      <span class="name">Matchanalys<span class="beta">Under utveckling</span></span>
-      <span class="desc">Se vad laget behöver träna på utifrån matchrapporterna.</span>
-    </div>
   </nav>
 
   <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span></footer>
@@ -225,7 +231,7 @@
   </form>
 </dialog>
 <script>
-const APP_VERSION = '2.0';   // enda stället att ändra startsidans version på
+const APP_VERSION = '2.1';   // enda stället att ändra startsidans version på
 document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VERSION;
 </script>
 <script>

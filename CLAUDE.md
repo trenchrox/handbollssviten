@@ -23,7 +23,7 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.0 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Startsidan | 2.1 | `index.html`, `APP_VERSION` (visas längst ner) |
 | Tracker | 2.0 | `handball_g_trk_ipad.html`, `APP_VERSION` |
 | Teambuilder | 2.0 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
 | Playbook | 2.0 | `playbook.html`, `APP_VERSION` |
@@ -156,7 +156,7 @@ Kapitlet "Träna hemma" skrivs inte ut från sidan. Det finns en länk i menyn (
 
 ## Utespelare: Grunder och skott, och Korskörning
 
-Startsidan har två kort bredvid målvaktskompendiet, och **Manualer** ligger underst.
+Startsidan är delad i två grupper med en linje emellan: överst apparna (Tracker, Teambuilder, Playbook, PracticePlanner och Matchanalys, som är utgråad tills den är klar), och under rubriken **Inlärningsmaterial** målvaktskompendiet, Grunder och skott, Korskörning och Manualer.
 
 - **Grunder och skott** (`utespelare.html`) ser ut som målvaktskompendiet (samma vänsterspalt, kapitelark, kort och typsnitt) och har handbokens innehåll som riktig HTML: Introduktion, 1 Grunder, 2 Skotteknik, 3 Fart i spelet, Rebounder, 4 Övningsbank (34 övningskort) och Träna hemma. Bilderna ligger inbäddade. I vänsterspalten finns **Hem**, **Ladda ner PDF** (`Grunder_och_skott_utespelare.pdf`, v3, 27 sidor, gjord av klubben, utan löpskott) och länk till Korskörning. Sidan är handunderhållen HTML härledd ur PDF:en: byts PDF:en måste texten i `utespelare.html` uppdateras med. `utespelare_omslag.webp` används inte längre.
 - **Korskörning** (`korskorning.html`) är övningar där utespelare och målvakter tränar samtidigt, i samma utseende som kompendiet och Grunder och skott (vänsterspalt med **Hem**, **Ladda ner PDF** och länkar till de två handböckerna, ett kapitelark per rubrik). Texten bor i `Korskorning_utespelare_malvakter.md`. `node tools/bygg_korskorning.cjs` gör om den till `korskorning.html` och `Korskorning_utespelare_malvakter.pdf` (byggs ur sidan, A4 stående). CSS, märke, omslagsbild och skript hämtas vid bygget ur `malvaktskompendium_html_v1.html` och `utespelare.html`, så kör om skriptet när de ändras. Skriptet förstår bara det md-filen använder: rubriker, stycken, punktlistor, tabeller, fet och kursiv.

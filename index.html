@@ -204,7 +204,7 @@
     </div>
   </nav>
 
-  <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.</footer>
+  <footer>Apparna fungerar var för sig och lagrar allt lokalt på enheten.<br><span id="appVersion"></span></footer>
 </main>
 
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
@@ -224,6 +224,10 @@
     <div class="knappar"><button type="button" class="btn" id="pfAvbryt">Senare</button><button type="submit" class="btn pri">Spara profil</button></div>
   </form>
 </dialog>
+<script>
+const APP_VERSION = '2.0';   // enda stället att ändra startsidans version på
+document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VERSION;
+</script>
 <script>
 (function(){
   var KEY = 'svit_session', LATER = 'svit_profil_senare';

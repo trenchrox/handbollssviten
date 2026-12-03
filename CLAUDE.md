@@ -12,6 +12,26 @@ Varje app bor kvar i sitt eget repo och har sin egen CLAUDE.md. Det som bara gä
 
 Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respektive repos CLAUDE.md. Jämförelsen nedan bygger på dem.
 
+## Versionering (gemensam för hela sviten)
+
+**Från 2.0, 2026-12-03 har alla appar och startsidan samma versionsregler och började på 2.0.** Därefter räknar varje app sin egen version, så numren glider isär.
+
+- **Andra siffran höjs** vid nya funktioner och fixar (2.0 → 2.1).
+- **Första siffran höjs** vid stora steg, och **alltid** när sparad data behöver skrivas om. Då krävs en migrering som aldrig tappar något en användare har lagt in.
+- **Höj versionen vid varje ändring av en appfil.** Den styr service workerns cache (där det finns en) och visas i appens meny.
+- Äldre nummer i texter och commits (Tracker 2.x, Teambuilder v1–v20 i hela steg, övriga 1.x) avser tiden före omräkningen. Nummer och cachenamn jämförs aldrig som tal, bara som namn, så att gå från 2.12 till 2.0 är ofarligt.
+
+| Del | Version | Var den står |
+|---|---|---|
+| Startsidan | 2.0 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Tracker | 2.0 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Teambuilder | 2.0 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
+| Playbook | 2.0 | `playbook.html`, `APP_VERSION` |
+| PracticePlanner | 2.0 | `practiceplanner.html`, `APP_VERSION` |
+| Matchanalys | 2.0 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
+
+Manualerna anger vilken version de hör till. Byggs en ny version ska manualens versionstext följa med.
+
 ## LUGI:s designmall: ändras inte
 
 `malvaktskompendium_html_v1.html` är LUGI:s designmall och ändras aldrig i utseende, typsnitt eller layout. Det gäller också sidorna som är byggda i samma utseende: `utespelare.html` (Grunder och skott) och `korskorning.html`. Typsnitten där är Roboto Slab och Open Sans, och de ska vara kvar. Ändra bara innehåll när användaren ber om det.

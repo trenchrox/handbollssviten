@@ -156,7 +156,7 @@ Mest osäkert är profilen: Trackers poster, att befintlig data ska tas över, o
 
 ## 5. Vid införandet
 
-- **Versioner:** varje app höjer versionen enligt sina egna regler. Teambuilder räknar hela steg, de andra andra siffran.
+- **Versioner:** alla appar och startsidan har sedan 2026-12-03 samma versionsregler och började på 2.0 (se `Versionering` i `CLAUDE.md`). När designen och profilen införs räknas första siffran upp (3.0) om det räknas som ett stort steg, annars andra siffran.
 - **Manualerna** behöver nya skärmbilder: Tracker, PracticePlanner, Matchanalys, Playbook och Teambuilder. De byggs om (se `Manualer` i `CLAUDE.md`).
 - **Teambuilder och Matchanalys** är genererade filer. Ändra i källfilerna (`src/`) och bygg om, redigera aldrig de byggda filerna.
 - **Typsnittsfilerna** bäddas in som woff2 (latin-delmängd, ca 14 kB per vikt), eftersom apparna ska fungera utan nätet.

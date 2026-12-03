@@ -121,7 +121,7 @@ Tillagt 2026-12-03. Tiden finns inte just nu, så det här är en plan att ta up
 - Truppen kopplas till ett lag (exemplet F2014), som en fråga första gången.
 - Välkomstrutan hoppas över på en tom enhet när en profil finns. Klubbnamn och logga kommer från profilen.
 - Gruppexporten får `teamId` satt till lagets id.
-- **Öppet beslut:** när aktivt lag inte är truppens lag (till exempel F2010 aktivt men truppen är F2014). **Förslag: blockera**, alltså visa att truppen hör till F2014 och länka till startsidan, med datan orörd. Alternativet är en banderoll som låter en jobba vidare, men det kan göra att spelare läggs in i fel lag.
+- **Beslutat 2026-12-03: blockera.** När aktivt lag inte är truppens lag (till exempel F2010 aktivt men truppen är F2014) visar Teambuilder en sida som säger att truppen hör till F2014 och länkar till startsidan för att byta lag. Datan rörs inte, och inget i appen går att använda för fel lag. En banderoll som låter en jobba vidare valdes bort, eftersom det kan göra att spelare läggs in i fel lag.
 - Kräver `CHANGELOG`, ett omskrivet avsnitt i `docs/handbok.html` med ny PDF (`node docs/make_pdf.js v21`), en ny testsvit och att de befintliga går gröna. Det är en genererad fil: ändra i `src/` och bygg om. Ingen `DATA_VERSION`-höjning behövs (valfritt fält), men det ska kontrolleras mot `normalizeRoot`.
 
 **`suite-schema.md`** ska få de nya valfria fälten (`lagId` på pass och säsonger, `teamId` i gruppexporten) i **alla sex kopior** samtidigt.

@@ -179,6 +179,45 @@ Gränsvärden och skalor:
 
 Det mesta av detta står redan i handboken. Förklaringen här är en kompakt version med själva siffrorna, som handboken inte har.
 
+## 2f. Master-backup för hela sviten (planerat, inte påbörjat)
+
+Tillagt 2026-12-03. **Inget är byggt.** Idén: en knapp på startsidan som sparar hela sviten i en fil, och senare läser in den igen, så att man slipper exportera i varje app för sig.
+
+### Hur det skulle fungera
+
+- Alla appar ligger på samma adress (`trenchrox.github.io`). Startsidan öppnar varje app i en **dold ram** och ber den exportera eller importera via `postMessage`. Det är samma teknik som Playbook och PracticePlanner redan använder för planbilderna (se Playbooks `CLAUDE.md`, "Inbäddat läge"), så mönstret finns.
+- Varje app får en liten hanterare som anropar sin **befintliga** export och import. Då ändras inga datamodeller, och varje app läser själv in sin del med sin egen kontroll och migrering. Startsidan skriver aldrig rakt in i en apps databas.
+- Startsidan lägger ihop delarna i en fil, till exempel `handbollssviten-masterbackup-ÅÅÅÅ-MM-DD.json`, med profilen (`svit_session`) och en del per app. Varje del är appens egen backupfil, oförändrad.
+- Det fungerar bara från en webbadress, inte från en lokal fil (`file://`).
+
+### Faser
+
+1. **Spara allt (export).** Säkert och ger mest skydd mot förlorad data. Ungefär 4–5 timmar.
+2. **Läs in allt (import)**, med en förhandsvisning per app innan något skrivs över, som visar om appen ersätter eller slår ihop. Ungefär 4–6 timmar extra. Kommer först när exporten fungerar.
+
+Totalt ungefär 8–12 timmar, inklusive tester, versioner, manualer och push i sex repon. Varje app får en liten hanterare (ungefär en halvtimme till en timme per app).
+
+### Att kontrollera innan det byggs
+
+- **PracticePlanners export tar inte med säsongerna** (se dess `CLAUDE.md`: "Teman och säsongsdata följer inte med"). Antingen utökas exporten, eller så läser hanteraren hela `S` ur `localStorage`, vilket är enkelt eftersom allt ligger under en nyckel.
+- **Matchanalys** exporterar per lag, så den delen behöver några extra tankar.
+- **Exakt vad Teambuilders och Playbooks backuper innehåller** har inte kontrollerats. Det ska stämmas av mot varje apps import.
+- **Teambuilders integritetsregel:** att läsa in en backup får aldrig ge fler rättigheter än appen ger idag, till exempel att sätta bedömningar utan PIN.
+
+### Integritet
+
+En enda fil med hela sviten innehåller allt: spelarnamn, bedömningar och PIN-hashen i Teambuilder, och matchdata i Tracker. Den blir känsligare än varje app för sig.
+
+- **Öppen fråga:** ska filen kunna krypteras med ett lösenord i webbläsaren (utan server, med Web Crypto), eller räcker en tydlig varning vid nedladdning? **Förslag:** valfritt lösenord plus varning. Det kostar några timmar extra.
+- Filen får aldrig läggas i något publikt repo, och aldrig något med barn i sviterepot (se `Filma övningar` i `CLAUDE.md` för samma regel).
+
+### Övrigt att tänka på
+
+- **Storlek:** loggor och bilder i Tracker kan göra filen stor, kanske flera MB.
+- **Läs in betyder ersätta eller slå ihop.** Apparna gör olika idag, så förhandsvisningen måste säga vilket.
+- **Påminnelse:** startsidan kan visa "senaste master-backup för X dagar sedan" (sparas i `localStorage`), som Matchanalys redan gör för sin egen backup.
+- **Profilen** (`svit_session`) följer med i filen. Vid en tom enhet kan den återställas därifrån.
+
 ## 3. Öppna frågor
 
 1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?

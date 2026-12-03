@@ -3,12 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f1eee4">
+<meta name="color-scheme" content="light dark">
+<script>try { if (localStorage.getItem('startsidan.tema') === 'morkt') document.documentElement.classList.add('morkt'); } catch (e) {}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Manualer – Handbollssviten</title>
 <style>
   :root {
+    color-scheme: light;
+    --bg: #f1eee4;
+    --panel: #faf8f1;
+    --panel-hi: #ebe7db;
+    --line: rgba(18,22,27,0.16);
+    --ink: #12161b;
+    --ink-dim: #5c6168;
+    --accent: #ffd60a;
+  }
+  :root.morkt {
     color-scheme: dark;
     --bg: #000000;
     --panel: #1c1c1e;
@@ -16,8 +27,9 @@
     --line: #38383a;
     --ink: #ffffff;
     --ink-dim: #98989f;
-    --accent: #ffd60a;
   }
+  a.card { --c-text: color-mix(in srgb, var(--c, var(--accent)) 58%, #000); }
+  :root.morkt a.card { --c-text: var(--c, var(--accent)); }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
   body {
@@ -46,17 +58,17 @@
   a.card:hover { border-color: var(--c, var(--accent)); background: var(--panel-hi); }
   a.card:active { transform: scale(.98); }
   a.card:focus-visible { outline: 3px solid var(--c, var(--accent)); outline-offset: 3px; }
-  .ico { width: 52px; height: 52px; color: var(--c, var(--accent)); }
+  .ico { width: 52px; height: 52px; color: var(--c-text, var(--accent)); }
   .ico svg { width: 100%; height: 100%; display: block; }
   .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   .beta { display: inline-block; margin-left: 10px; padding: 3px 7px; vertical-align: middle;
-    border: 1px solid var(--c, var(--accent)); color: var(--c, var(--accent));
+    border: 1px solid var(--c-text, var(--accent)); color: var(--c-text, var(--accent));
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .desc { color: var(--ink-dim); font-size: 15px; margin-top: -8px; }
   footer { text-align: center; color: var(--ink-dim); font-size: 13px; margin-top: 28px; }
   .back { display: inline-block; margin-bottom: 18px; color: var(--ink-dim); text-decoration: none; font-weight: 600; }
   .back:hover { color: var(--ink); }
-  .meta { color: var(--c, var(--accent)); font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-top: auto; }
+  .meta { color: var(--c-text, var(--accent)); font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-top: auto; }
   h2.t { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
 </style>
 </head>

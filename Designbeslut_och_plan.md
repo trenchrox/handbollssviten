@@ -33,7 +33,7 @@ Reglerna som redan gäller står kvar i `CLAUDE.md`: kompendiet och dess systers
 15. Numrerade kort utan ikoner och utan färgkodning, med en ojämn indelning (två stora kort överst, därefter tre i olika bredd, Matchanalys som en smal rad). **Ingen "Senast öppnad"-ruta.** Orange accent bara på en markerad ruta om det senare behövs, inte som färgkodning.
 16. Klubbens **logga, namn och lagväljare** ligger centrerade ovanför "Välj app" (loggan stor, 120 px). Lagen visas som knappar med ålderskull (till exempel F2010 och F2014), det aktiva är markerat och ett klick byter. **"Redigera profil"** står som en liten länk under, så att bara den öppnar redigeringen och inte hela rutan.
     Startsidans kort för Tracker heter **Goalkeepertracker** (ett ord), som appen.
-17. Material-listan under korten. **Införd 2026-12-03 i den nuvarande startsidan:** en linje under apparna och rubriken **Inlärningsmaterial** över målvaktskompendiet, Grunder och skott, Korskörning och Manualer. Matchanalys ligger kvar bland apparna (utgråad). Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
+17. Material-listan under korten. **Införd 2026-12-03 i den nuvarande startsidan:** en linje under apparna och rubriken **Inlärningsmaterial** över en enkel lista utan ikoner med målvaktskompendiet, Grunder och skott och Korskörning. Matchanalys (utgråad) och Manualer ligger bredvid varandra på apparnas sista rad. Matchanalys är utgråad och märkt "Under utveckling" tills den är klar.
 18. Mörkt och ljust läge.
 
 ## 2. Gemensam profil

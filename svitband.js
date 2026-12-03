@@ -7,7 +7,7 @@
     ['playbook', 'PLAY', 'BOOK', 'https://trenchrox.github.io/playbook-handboll/playbook.html'],
     ['practiceplanner', 'PRACTICE', 'PLANNER', 'https://trenchrox.github.io/practiceplanner/practiceplanner.html'],
     ['matchanalys', 'MATCH', 'ANALYS', ''],   // ej klar: ingen länk, som på startsidan
-    ['videoanalys', 'VIDEO', 'ANALYS', '']    // ej klar: ingen länk (blir https://trenchrox.github.io/videoanalys/)
+    ['videoanalys', 'VIDEO', 'ANALYS', 'https://trenchrox.github.io/videoanalys/videoanalys.html']
   ];
   var DENNA = document.currentScript.getAttribute('data-app');
   try { if (new URLSearchParams(location.search).get('embed') === '1' && window.parent !== window) return; } catch (e) {}

@@ -23,12 +23,12 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.3 | `index.html`, `APP_VERSION` (visas längst ner) |
-| Tracker | 2.3 | `handball_g_trk_ipad.html`, `APP_VERSION` |
-| Teambuilder | 2.2 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
-| Playbook | 2.2 | `playbook.html`, `APP_VERSION` |
-| PracticePlanner | 2.2 | `practiceplanner.html`, `APP_VERSION` |
-| Matchanalys | 2.2 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
+| Startsidan | 2.4 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Tracker | 2.4 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Teambuilder | 2.3 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
+| Playbook | 2.3 | `playbook.html`, `APP_VERSION` |
+| PracticePlanner | 2.3 | `practiceplanner.html`, `APP_VERSION` |
+| Matchanalys | 2.3 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
 
 Manualerna anger vilken version de hör till. Byggs en ny version ska manualens versionstext följa med.
 
@@ -156,7 +156,7 @@ Kapitlet "Träna hemma" skrivs inte ut från sidan. Det finns en länk i menyn (
 
 ## Utespelare: Grunder och skott, och Korskörning
 
-Startsidan är delad i två grupper med en linje emellan: överst verktygen som kort (på startsidan heter de verktyg, inte appar) (Tracker, Teambuilder, Playbook, PracticePlanner, och därunder Matchanalys och Videoanalys, som är utgråade tills de är klara, och Manualer på en egen rad), och under rubriken **Inlärningsmaterial** en enkel lista utan ikoner med målvaktskompendiet, Grunder och skott och Korskörning.
+Startsidan är delad i två grupper med en linje emellan: överst verktygen som kort (på startsidan heter de verktyg, inte appar) (Tracker, Teambuilder, Playbook, PracticePlanner, och därunder Matchanalys, som är utgråad tills den är klar, och Videoanalys (öppnas på `https://trenchrox.github.io/videoanalys/videoanalys.html`, beta), och Manualer på en egen rad), och under rubriken **Inlärningsmaterial** en enkel lista utan ikoner med målvaktskompendiet, Grunder och skott och Korskörning.
 
 - **Ljust läge på startsidan:** ljust (pappersfärg) är standard. Knappen längst ner växlar till mörkt, valet sparas i `localStorage` under `startsidan.tema` (`morkt`/`ljust`). Mörkt läge är klassen `morkt` på `<html>`.
 - **Grunder och skott** (`utespelare.html`) ser ut som målvaktskompendiet (samma vänsterspalt, kapitelark, kort och typsnitt) och har handbokens innehåll som riktig HTML: Introduktion, 1 Grunder, 2 Skotteknik, 3 Fart i spelet, Rebounder, 4 Övningsbank (34 övningskort) och Träna hemma. Bilderna ligger inbäddade. I vänsterspalten finns **Hem**, **Ladda ner PDF** (`Grunder_och_skott_utespelare.pdf`, v3, 27 sidor, gjord av klubben, utan löpskott) och länk till Korskörning. Sidan är handunderhållen HTML härledd ur PDF:en: byts PDF:en måste texten i `utespelare.html` uppdateras med. `utespelare_omslag.webp` används inte längre.
@@ -166,7 +166,7 @@ Koderna i Korskörning (SK, FP, FS, HA, LK, PO, UK, SF och RE) pekar på övning
 
 ## Svitbandet
 
-`svitband.js` i repots rot är källan till bandet som ligger överst i alla appar (Hem, byte mellan apparna, klubbens namn och logga ur `svit_session`, bara visning). Varje app har en kopia som eget `<script data-app="…">` längst ner i sin fil. Koden ska vara lika i alla kopior: ändra här och kopiera till Tracker, Teambuilder (`src/shell.html`, bygg om), Playbook, PracticePlanner och Matchanalys (`src/index.template.html`, bygg om). Startsidan har inget band. Lagval i bandet är inte byggt: det kräver att apparna kopplas till profilen först (se `Designbeslut_och_plan.md`). Matchanalys och Videoanalys (`trenchrox/videoanalys`, ny app, ännu utan app-fil) är utgråade i bandet tills de är klara, som på startsidan. När en av dem publiceras: sätt adressen i `APPAR` här, kopiera till alla appar och bygg om, och gör kortet på startsidan klickbart.
+`svitband.js` i repots rot är källan till bandet som ligger överst i alla appar (Hem, byte mellan apparna, klubbens namn och logga ur `svit_session`, bara visning). Varje app har en kopia som eget `<script data-app="…">` längst ner i sin fil. Koden ska vara lika i alla kopior: ändra här och kopiera till Tracker, Teambuilder (`src/shell.html`, bygg om), Playbook, PracticePlanner och Matchanalys (`src/index.template.html`, bygg om). Startsidan har inget band. Lagval i bandet är inte byggt: det kräver att apparna kopplas till profilen först (se `Designbeslut_och_plan.md`). Matchanalys är utgråad i bandet tills appen är klar, som på startsidan. Videoanalys (`trenchrox/videoanalys`, egen app som byggs i sitt eget repo) är klickbar sedan 2026-12-03. Adresserna står i `APPAR` i `svitband.js`; ändras en av dem: kopiera till alla appar och bygg om.
 
 ## Filma övningar
 

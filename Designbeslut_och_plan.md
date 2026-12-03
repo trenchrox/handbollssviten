@@ -218,6 +218,15 @@ En enda fil med hela sviten innehåller allt: spelarnamn, bedömningar och PIN-h
 - **Påminnelse:** startsidan kan visa "senaste master-backup för X dagar sedan" (sparas i `localStorage`), som Matchanalys redan gör för sin egen backup.
 - **Profilen** (`svit_session`) följer med i filen. Vid en tom enhet kan den återställas därifrån.
 
+## 2g. Länka ID:n mellan apparna, inklusive Videoanalys (planerat, beslutat 2026-12-03)
+
+När ID:n och spelare länkas mellan apparna (se 2d och `suite-schema.md`) tar vi också med **Trackers lagbank-ID** till Videoanalys, så att motståndaren i en match pekar på ett lag i lagbanken i stället för att vara fritext.
+
+- Videoanalys läser då bara lagets `id` och `name` (aldrig spelare eller scoutinganteckningar, som kan gälla barn), på användarens kommando och bara aktiv klubbs lagbank.
+- Namnet kopieras in i matchen så att historiken består om lagbanken ändras. Fritext finns kvar som reserv.
+- Videoanalys regel "läser aldrig `handball_gk`" (deras `CLAUDE.md`) ändras då, och fältlistan i deras `INTEGRATION.md` med den.
+- **Tills dess (Videoanalys 1.12):** eget lag hämtas ur profilen (`svit_session`, klubbnamn och aktivt lags ålderskull), matchen har Hemma/Borta, och motståndaren skrivs in som text.
+
 ## 3. Öppna frågor
 
 1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?

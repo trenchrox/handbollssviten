@@ -227,6 +227,20 @@ När ID:n och spelare länkas mellan apparna (se 2d och `suite-schema.md`) tar v
 - Videoanalys regel "läser aldrig `handball_gk`" (deras `CLAUDE.md`) ändras då, och fältlistan i deras `INTEGRATION.md` med den.
 - **Tills dess (Videoanalys 1.12):** eget lag hämtas ur profilen (`svit_session`, klubbnamn och aktivt lags ålderskull), matchen har Hemma/Borta, och motståndaren skrivs in som text.
 
+## 2h. Idé: följa en spelare i Videoanalys (parkerad 2026-12-05, inte planerad)
+
+Verktyget **Följ** byggdes i Videoanalys 1.22–1.23 och togs bort ur verktygsraden i 1.24 efter första provet. Det här är vad som lärdes, så att det kan tas upp igen.
+
+- **Vad det var:** man drog en ruta runt en spelare på en pausad bildruta, och ringen följde spelaren framåt några sekunder. Ren bildmatchning i webbläsaren (480 px-kopia, kamerans panorering inräknad), ingen modell, inget beroende. Spåret sparades som `follow` med `track` i ritningen.
+- **Vad som provades:** på ett 10 s-klipp med panorerande kamera höll spåret 5–8 s. På iPad tappade det spelaren efter 1,5 s i ett klipp med mörk tröja mot gräs och en för stor ruta. Det räckte inte för att vara användbart i vardagen.
+- **Känt svagt:** snabba kamerasvep och zoom, skymda spelare, och spelare i samma tröja som korsar varandra (spåret kan hoppa över till fel spelare utan att märka det). Spår längre än ett par sekunder kräver att tränaren kontrollerar och rättar.
+- **Om det tas upp igen:**
+  - Börja med riktiga klipp från iPad (utan att de hamnar i något repo, de visar barn) och mät hur länge spåret håller innan något byggs.
+  - Möjliga steg: en bättre mall (flera mallar per spelare, färghistogram), rättning direkt på bildrutan (flytta ringen och fortsätt därifrån), eller en riktig personmodell som laddas ned en gång och cachas (som språkmodellen i Matchanalys). En modell ändrar beräkningen av vad appen väger: filstorlek, prestanda på iPad och integritet.
+  - Följa en spelare genom en hel match, eller mäta löpsträckor och positioner på planen, är något helt annat och mycket större (kamerakalibrering mot planlinjer behövs).
+- **Integritet:** spårdata ska stanna lokalt och kopplas till ritningen, aldrig till namn eller bild på barn.
+- **Koden:** finns kvar i Videoanalys (`videoanalys.html`, `trkStart`/`trkStep`, `followRun`) men verktyget är dolt. Äldre ritningar med spår visas som förut.
+
 ## 3. Öppna frågor
 
 1. ~~Konflikter vid första mötet~~ **Avgjort 2026-12-01:** klubbnamn och logga följer alltid profilen. Kvar att bestämma är hur en app som redan har ett eget namn (till exempel Trackers "Exempel IF P14") får sin ålderskull: ska den hämtas ur namnet eller väljas i lagväljaren första gången?

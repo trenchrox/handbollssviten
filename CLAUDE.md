@@ -135,6 +135,8 @@ Webbsidorna byggs med `node manualer/bygg.cjs`. Skriptet läser källorna från 
 | PracticePlanner | `manualer/practiceplanner.html`, `practiceplanner-manual.pdf` | `docs/manual.html` och `docs/practiceplanner-manual.pdf` i `trenchrox/practiceplanner` (PDF med `node docs/make_manual_pdf.cjs`). Skärmbilderna ligger inbäddade i sidan. |
 | Matchanalys | `manualer/matchanalys.html`, `matchanalys-manual.pdf` | `docs/manual.html` och `docs/matchanalys-manual.pdf` i `trenchrox/match_summary` (PDF med `node docs/make_manual_pdf.cjs`). |
 
+**Regel för alla appar (infört 2026-12-07):** manualerna skrivs inte om vid varje ändring. Varje app samlar ändringar i en lista i sitt repo och skriver om manualen när listan har tio. Det som kopieras hit (`manualer/`) uppdateras då, inte tidigare. Se "Manualen: samla tio ändringar" i respektive repos `CLAUDE.md`.
+
 Sidantalen på `manualer.html` ska stämma med PDF:erna. Målvaktskompendiet och dess PDF:er är inga appmanualer och ligger utanför `manualer/`.
 
 ## Övningsbank video (i kompendiet)

@@ -6,7 +6,7 @@
     ['teambuilder', 'TEAM', 'BUILDER', 'https://trenchrox.github.io/teambuilder-handboll/'],
     ['playbook', 'PLAY', 'BOOK', 'https://trenchrox.github.io/playbook-handboll/playbook.html'],
     ['practiceplanner', 'PRACTICE', 'PLANNER', 'https://trenchrox.github.io/practiceplanner/practiceplanner.html'],
-    ['matchanalys', 'MATCH', 'ANALYS', ''],   // ej klar: ingen länk, som på startsidan
+    ['matchanalys', 'MATCH', 'ANALYS', 'https://trenchrox.github.io/match_summary/'],
     ['videoanalys', 'VIDEO', 'ANALYS', 'https://trenchrox.github.io/videoanalys/videoanalys.html']
   ];
   var DENNA = document.currentScript.getAttribute('data-app');

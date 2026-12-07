@@ -3,7 +3,7 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
-<title>Teambuilder 2.3 – handbok</title>
+<title>Teambuilder 2.11 – handbok</title>
 <style>
   @page { size: A4; margin: 18mm 16mm 16mm; }
   * { box-sizing: border-box; }
@@ -86,7 +86,7 @@
 <div class="title">
   <h1>Team<b>builder</b> – handbok</h1>
   <div class="sub">Steg för steg: från tom app till utskrivna lag.</div>
-  <div class="meta">Version 2.3 · december 2026 · fristående HTML-app för ungdomshandboll</div>
+  <div class="meta">Version 2.12 · december 2026 · fristående HTML-app för ungdomshandboll</div>
 </div>
 
 <div class="toc">
@@ -104,15 +104,16 @@
   <div><b>12</b> Cup</div>
   <div><b>13</b> Laguppställning</div>
   <div><b>14</b> Skicka ett cuplag på granskning</div>
-  <div><b>15</b> Historik</div>
-  <div><b>16</b> Inställningar</div>
-  <div><b>17</b> Backup, delning och byte av enhet</div>
-  <div><b>18</b> Integritet – vad appen inte gör</div>
-  <div><b>19</b> Om något strular</div>
+  <div><b>15</b> Seriespel – uttagning</div>
+  <div><b>16</b> Historik</div>
+  <div><b>17</b> Inställningar</div>
+  <div><b>18</b> Backup, delning och byte av enhet</div>
+  <div><b>19</b> Integritet – vad appen inte gör</div>
+  <div><b>20</b> Om något strular</div>
 </div>
 
 <h2><span class="n">1</span>Installera och första starten</h2>
-<p class="lead">Teambuilder är <em>en enda fil</em>: <code>teambuilder-v2.3.html</code>. Inget konto, ingen
+<p class="lead">Teambuilder är <em>en enda fil</em>: <code>teambuilder-v2.12.html</code>. Inget konto, ingen
 installation, ingen internetanslutning. Appen körs i webbläsaren på den digitala enhet du väljer –
 dator, pekplatta eller telefon – och all data stannar på just den enheten.</p>
 
@@ -142,12 +143,12 @@ försöka igen, filen måste ligga på en webbadress. Lägg den på klubbens hem
 publikt repo eller en gratistjänst för statiska sidor och öppna den därifrån. Samma app, samma fil,
 men nu med en riktig adress och fungerande lagring.
 <br><br>Från v4 säger appen ifrån själv: går det inte att spara lägger den en orange rad högst upp – <b>”Data sparas inte här”</b> – med en knapp för att exportera en backup direkt. Ser du den raden är det just det här som hänt.<br><br>Fungerar det inte på en enhet: prova en annan, eller kör appen på dator. Det är samma fil och
-samma funktioner överallt, och du flyttar över data med en backup enligt avsnitt 16.</div>
+samma funktioner överallt, och du flyttar över data med en backup enligt avsnitt 18.</div>
 
 <h2><span class="n">2</span>Lägg in truppen</h2>
 <p class="lead">En spelare i taget. Har du redan en lista i Excel eller SportAdmin – hoppa till steg 3.</p>
 <ol>
-  <li>Gå till <b class="ui">Trupp</b> i menyn och tryck <b class="ui">+ Lägg till spelare</b>.</li>
+  <li>Gå till <b class="ui">Trupp › Spelare</b> i menyn och tryck <b class="ui">+ Lägg till spelare</b>.</li>
   <li>Fyll i uppgifterna. Bara namnet är obligatoriskt:
     <ul>
       <li><b class="ui">Position</b> och <b class="ui">Sekundär position</b> – styr att positionerna sprids mellan grupperna.</li>
@@ -155,8 +156,10 @@ samma funktioner överallt, och du flyttar över data med en backup enligt avsni
         spelaren tillhör, inte en bedömning. Den syns öppet i appen.</li>
       <li><b class="ui">Hänthet</b> – vänsterhänta kan spridas mellan grupperna.</li>
       <li><b class="ui">Bedömning</b> – gradering, försvar och spelplats. Ligger bakom PIN, se avsnitt 5.</li>
-      <li><b class="ui">Färgprick</b> och <b class="ui">Foto</b> – gör spelarna lättare att känna igen i listorna.</li>
+      <li><b class="ui">Färgprick</b> och <b class="ui">Foto</b> – gör spelarna lättare att känna igen i listorna. Med en serienivå får pricken <em>nivåns färg</em>: nivå 1 svart, nivå 2 vit, nivå 3 vinröd, så du ser på en blick vem som spelar var. Nivåmärket på spelarkortet har samma färg. Färgvalet visas bara för spelare utan nivå.</li>
       <li><b class="ui">Anteckning</b> – bara för dig. Följer aldrig med i någon export.</li>
+      <li><b class="ui">Spelar ute också</b> – syns bara för en målvakt (position <em>Målvakt</em>) i nivå 1 eller 2. Slå på om målvakten
+        kan spela ute en nivå under sin serienivå. Nivå 3 har ingen nivå under, så där finns rutan inte. Det är öppen fakta, inte en bedömning.</li>
       <li><b class="ui">Aktiv i truppen</b> – slå av för skadad eller slutad. Historiken bevaras.</li>
     </ul>
   </li>
@@ -198,7 +201,7 @@ byta till förenklat läge: MV / Bak / Mitt / Kant. Befintliga spelare behåller
 <ol>
   <li>Sätt en PIN först: <b class="ui">Inställningar</b> → <b class="ui">Sätt PIN</b>, eller
     <b class="ui">Lås upp</b> längst ner i menyn.</li>
-  <li>Gå till <b class="ui">Trupp</b> → fliken <b class="ui">Nivåer</b> och lås upp.</li>
+  <li>Gå till <b class="ui">Trupp › Spelare</b> → fliken <b class="ui">Nivåer</b> och lås upp.</li>
   <li>Tryck siffrorna för gradering och försvar. Trycker du på samma siffra igen rensas den.</li>
   <li>På raden <b class="ui">Spelplats</b> fördelar du tio poäng med plus och minus. Räknaren till
     höger visar hur många du har kvar, och plusknapparna slås av när alla tio är utdelade.</li>
@@ -347,8 +350,8 @@ Samtal du höll före den här versionen ligger kvar. De har samlats i en stäng
 <p class="lead">De som leder laget, så att du slipper leta telefonnummer på en cupdag och kan
 visa vem som var med vid ett samtal.</p>
 <ol>
-  <li><b class="ui">Ledarstab</b> i menyn → <b class="ui">+ Lägg till ledare</b>.</li>
-  <li>Fyll i namn, roll, mobil och en färgprick. Huvudtränaren sorteras överst i listan.</li>
+  <li><b class="ui">Ledarstab</b> överst i menyn → <b class="ui">+ Lägg till ledare</b>.</li>
+  <li>Fyll i namn, roll, mobil och en färgprick. Rollerna är Huvudtränare, Assisterande, Målvaktstränare, Lagledare, Materialare, Fysio, Administrativ, Specialist och Resurs. Huvudtränaren sorteras överst i listan.</li>
   <li><b class="ui">Aktiv i staben</b> stängs av när någon slutar. Tidigare samtal och lag
     påverkas inte – till skillnad från <b class="ui">Ta bort permanent</b>, som stryker ledaren
     även där.</li>
@@ -366,7 +369,7 @@ ska inte finnas om vuxna – och skulle den finnas vore den inte ens PIN-skyddad
 
 <h2><span class="n">9</span>Skapa träningsgrupper</h2>
 <ol>
-  <li>Gå till <b class="ui">Träning</b>.</li>
+  <li>Gå till <b class="ui">Indelning › Träning</b>.</li>
   <li>Välj <b class="ui">Urval</b> om du bara ska dela ett serielag, annars låt det stå på alla.</li>
   <li>Bocka i vilka som är på plats. <b class="ui">Alla</b> och <b class="ui">Ingen</b> snabbar upp.</li>
   <li>Tryck <b class="ui">Skapa träningsgrupper</b>. I popupen väljer du:
@@ -521,10 +524,55 @@ Har du själv lagt till en spelare efter att du skickade filen rörs hen inte: s
 hen. Och har ni ändrat samtidigt är det du som ser skillnaden och avgör, i stället för att den som
 sparade sist vinner tyst.</p>
 
-<h2><span class="n">15</span>Historik</h2>
+<h2><span class="n">15</span>Seriespel – uttagning</h2>
+<p class="lead">Planera vilka som spelar i vilket lag, tillfälle för tillfälle, när laget finns i flera nivåer i serien.</p>
+<ol>
+  <li>Sätt <b>serienivå</b> (1, 2 eller 3) på spelarna under <b class="ui">Trupp</b>. Det är den enda uppgift
+    flikens förslag går på. Graderingen, försvaret och spelplatsen används aldrig och syns aldrig här.</li>
+  <li>Öppna <b class="ui">Indelning › Seriespel</b>. Överst visar ett kort per nivå om spelarna räcker, till exempel
+    ”Nivå 2: 27 utespelare, 5 målvakter. Behöver 20 egna + 4 som gäster i andra nivåer och 4 målvakter”.
+    Spelare utan serienivå och inaktiva spelare ligger utanför och räknas upp under korten.</li>
+  <li><b class="ui">Regler</b> bestämmer hur många lag varje nivå har, hur många egna utespelare och målvakter
+    varje lag får och hur många gäster som kommer in från andra nivåer. Standard är ett lag i nivå 1, två i
+    nivå 2 och ett i nivå 3, tio egna utespelare och två målvakter per lag. Nivå 1 och 3 tar två gäster från
+    nivå 2, och varje lag i nivå 2 tar en från nivå 1 och en från nivå 3. Ändringar gäller nya förslag, inte
+    tillfällen som redan är tagna.</li>
+  <li><b class="ui">+ Nytt tillfälle</b> skapar en match eller seriehelg. Där finns en rad för varje lag: bocka ur
+    ett lag som <b>inte spelar</b> (till exempel bara ett av nivå 2-lagen), och välj <b>Singel</b> eller <b>Dubbel</b>
+    bredvid lagets match. Singel betyder att laget spelar en match. I ett dubbelmöte spelar samma lag två matcher,
+    mot två olika motståndare. Antalet matcher räknas ut och visas under rubriken: per nivå och totalt. En nivå utan
+    spelande lag får inga lag, men dess spelare är lediga och kan vara gäster i ett lag som spelar. Alla i ett lag
+    spelar alla lagets matcher, så ett lag i dubbelmöte ger två matcher i tabellen. På lagkortet kan du växla mellan
+    singel- och dubbelmöte med ett tryck, utan att lagen rörs. <b class="ui">Ändra</b> byter namn, datum och lagens val i
+    efterhand. Ändras vilka lag som spelar får du ett nytt förslag efter en fråga. Appen föreslår lagen direkt. Nivåns egna
+    spelare spelar sin nivå. De som spelat minst går först, och gästerna väljs bland dem som varit gäst
+    minst gånger och inte var det förra gången. Nivå 2 delas i två lag varje gång, utan särskilda regler.
+    Målvakterna är egna i sin nivå, men ett lag i nivå 1 kan låna en målvakt från nivå 2, och ett i nivå 2 en från nivå 3.
+    Det ställer du in under <b class="ui">Regler</b>. Bara målvakter som blir över lånas ut, och varje lag behåller alltid
+    minst en egen målvakt. Målvakter med rutan <b class="ui">Spelar ute också</b> som blir över blir <em>extra</em> spelare
+    i ett lag en nivå under, utöver de ordinarie. Hamnar två sådana i samma lag kan de växla mellan mål och ute under matchen.</li>
+  <li><b class="ui">Spelade matcher</b> ligger under <b class="ui">Trupp</b> i menyn. Vyn visar varje spelares matcher: totalt, hur många i
+    nivå 1, 2 och 3, och hur många som målvakt (<em>I mål</em>) eller som utespelare (<em>Ute</em>). En målvakt som spelat ute räknas
+    under Ute. Tryck på en spelare för att se vilka matcher det var, med tillfälle, lag och om spelaren var gäst. Det är samma
+    siffror som i tabellen <b class="ui">Matcher per spelare</b>, men uppdelade.</li>
+  <li>Tryck på en spelare för att flytta hen till ett annat lag, ta bort hen från laget (hen står då över)
+    eller markera frånvaro. <b class="ui">+ Lägg till spelare</b> fyller en lucka, och en rad säger hur många
+    platser som saknas i varje lag. Spelare som står över listas längst ner med antal matcher hittills.</li>
+  <li><b class="ui">Frånvaro</b> tar de som saknas ur lagen och ur nya förslag. <b class="ui">Föreslå om</b>
+    gör ett nytt förslag och ersätter det som står, även det du ändrat för hand.</li>
+  <li>Under tillfällena visas <b>Matcher per spelare</b>: en rad per spelare och en kolumn per tillfälle, med lagets
+    nummer (2A, 2B …), * för gäst i annan nivå och F för frånvaro. Målet är lika många matcher för alla, så långt
+    det går. Det är inget krav, och appen stoppar ingenting. Rött betyder två matcher eller fler under nivåns snitt.</li>
+  <li><b class="ui">Skriv ut</b> ger lagen med namn, med målvakterna för sig och * vid gäster.</li>
+</ol>
+<div class="privacy"><span class="lbl">Integritet</span>
+Uttagningen läser bara serienivån, som är en öppen uppgift. Inga bedömningar påverkar förslaget, och inget om
+dem finns i vyn eller utskriften. Allt sparas på enheten och följer med i en full backup.</div>
+
+<h2><span class="n">16</span>Historik</h2>
 <p class="lead">Varje indelning sparas automatiskt. Här ser du vad du gjorde och kan återanvända det.</p>
 <ol>
-  <li>Gå till <b class="ui">Historik</b> och tryck på en post för att fälla ut lagen.</li>
+  <li>Gå till <b class="ui">Inställningar › Historik</b> och tryck på en post för att fälla ut lagen.</li>
   <li><b class="ui">Använd igen</b> lägger in samma grupper som dagens träningsgrupper. Den sparade
     posten lämnas orörd.</li>
   <li><b class="ui">Exportera grupper</b> (på träningsposter) sparar indelningen som en fil till PracticePlanner.</li>
@@ -532,7 +580,7 @@ sparade sist vinner tyst.</p>
 </ol>
 <p>Historiken är också underlaget för parametern <b class="ui">Variera mot förra gången</b>.</p>
 
-<h2><span class="n">16</span>Inställningar</h2>
+<h2><span class="n">17</span>Inställningar</h2>
 <table>
   <tr><th>Inställning</th><th>Vad den gör</th></tr>
   <tr><td>Truppens namn</td><td>Syns i menyn och som rubrik på utskrifter.</td></tr>
@@ -542,16 +590,16 @@ sparade sist vinner tyst.</p>
   <tr><td>Påminnelse om nivåuppdatering</td><td>1, 2, 3, 6 eller 12 månader. Markerar gamla bedömningar.</td></tr>
   <tr><td>Påminnelseintervall (Spelarsamtal)</td><td>3, 6 eller 12 månader (förvalt 6). Spelare som inte haft ett samtal så länge märks <b class="ui">Dags igen</b> i Spelarsamtal. Samtalsvyn är inte PIN-skyddad.</td></tr>
   <tr><td>Standardregler</td><td>Förvalda parametrar vid ny indelning.</td></tr>
-  <tr><td>Exportera träningsgrupper</td><td>Senaste träningsindelningen som fil till PracticePlanner (avsnitt 17).</td></tr>
+  <tr><td>Exportera träningsgrupper</td><td>Senaste träningsindelningen som fil till PracticePlanner (avsnitt 18).</td></tr>
   <tr><td>Importera</td><td>Läs in en backup, en delad trupp eller en laggranskning.</td></tr>
   <tr><td>Nollställ allt</td><td>Raderar all data på enheten. Kan inte ångras.</td></tr>
 </table>
-<p>Längst ner i menyn ligger <b class="ui">Exportera backup</b>, <b class="ui">Dela trupp</b>, <b class="ui">Importera</b>,
-PIN-låset och växeln för mörkt/ljust läge – åtkomliga från alla vyer.
-Bandet högst upp har <b class="ui">Hem</b>, som tar dig tillbaka till Handbollssvitens startsida, och namnen på de andra apparna, så att du kan byta app direkt.
+<p>Menyn har <b class="ui">Ledarstab</b> överst. Under rubriken <b class="ui">Trupp</b> ligger <b class="ui">Spelare</b>, <b class="ui">Spelarsamtal</b> och <b class="ui">Spelade matcher</b>. Under <b class="ui">Indelning</b> ligger <b class="ui">Seriespel</b>, <b class="ui">Cup</b> och <b class="ui">Träning</b>. Längst ner ligger <b class="ui">Dela trupp</b>, låset, <b class="ui">Inställningar</b> och växeln för mörkt/ljust läge.</p>
+<p>Dela trupp, PIN-låset, Inställningar och växeln för mörkt/ljust läge är åtkomliga från alla vyer. Historik, <b class="ui">Exportera backup</b> och <b class="ui">Importera</b> ligger under <b class="ui">Inställningar</b>.
+Bandet högst upp har <b class="ui">Hem</b>, som tar dig tillbaka till Handbollssvitens startsida, och namnen på de andra apparna (Tracker, Playbook, PracticePlanner, Matchanalys och Videoanalys), så att du kan byta app direkt.
 Det är vanliga länkar till andra webbadresser: din trupp och dina inställningar påverkas inte, och ingen data följer med.</p>
 
-<h2><span class="n">17</span>Backup, delning och byte av enhet</h2>
+<h2><span class="n">18</span>Backup, delning och byte av enhet</h2>
 <p class="lead">Det finns tre exporter, och skillnaden är viktig.</p>
 <table>
   <tr><th>Export</th><th>Innehåller</th></tr>
@@ -559,7 +607,7 @@ Det är vanliga länkar till andra webbadresser: din trupp och dina inställning
   <tr><td>Dela trupp</td><td>Namn, position, hänthet och serienivå. <b>Inga</b> bedömningar, inga anteckningar och inga samtal. Den här kan du skicka till en annan tränare.</td></tr>
   <tr><td>Exportera träningsgrupper</td><td>Bara gruppindelningen: gruppernas namn, nivå och spelarnas id. <b>Inga</b> namn, bedömningar, anteckningar, ledare eller PIN. Filen är till <b>PracticePlanner</b>, som kopplar id:na till sina egna spelare.</td></tr>
 </table>
-<p>Alla tre ligger i menyn och under <b class="ui">Inställningar › Backup &amp; delning</b>. <b class="ui">Importera</b> läser backuper, delade trupper och laggranskningar. En gruppfil läser du <em>inte</em> in här – öppna den i PracticePlanner under <b class="ui">Importera grupper</b>. Försöker du ändå får du ett besked om det, och ingenting ändras.</p>
+<p>Alla tre ligger under <b class="ui">Inställningar › Backup &amp; delning</b>, och <b class="ui">Dela trupp</b> finns också i menyn. <b class="ui">Importera</b> läser backuper, delade trupper och laggranskningar. En gruppfil läser du <em>inte</em> in här – öppna den i PracticePlanner under <b class="ui">Importera grupper</b>. Försöker du ändå får du ett besked om det, och ingenting ändras.</p>
 <h3>Träningsgrupper till PracticePlanner</h3>
 <ol>
   <li>Dela in en träning under <b class="ui">Träning</b> och tryck <b class="ui">Exportera grupper</b> i resultatvyn. Du kan också exportera den senaste indelningen under <b class="ui">Inställningar</b>, eller en äldre under <b class="ui">Historik</b> (tryck på posten och sedan <b class="ui">Exportera grupper</b>).</li>
@@ -587,7 +635,7 @@ truppen på datorn och ta med den ut i hallen. Kom ihåg att enheterna inte prat
 Appen sparar bara lokalt i webbläsaren. Raderar du webbdata, byter enhet eller nollställer appen
 finns inget moln att hämta tillbaka från. Backupen är din enda kopia.</div>
 
-<h2><span class="n">18</span>Integritet – vad appen inte gör</h2>
+<h2><span class="n">19</span>Integritet – vad appen inte gör</h2>
 <p class="lead">Appen är byggd för att veta så lite som möjligt om barn.</p>
 <ul>
   <li>Ingen server, inget konto, ingen inloggning, ingen synk. Data lämnar aldrig enheten om du inte
@@ -597,6 +645,7 @@ finns inget moln att hämta tillbaka från. Backupen är din enda kopia.</div>
   <li>Spelarsamtalen dokumenterar mål och överenskommelser – inte bedömningar, hälsa eller
     hemförhållanden. Korta, styrda fält i stället för fritext, med flit.</li>
   <li>Inklistring kan inte sätta bedömningar – det hade varit en väg runt PIN-låset.</li>
+  <li>Uttagningen går bara på serienivån. Gradering, försvar och spelplats påverkar den aldrig och syns inte i den.</li>
   <li>Ingen statistik skickas någonstans. Appen gör inga nätverksanrop alls.</li>
 </ul>
 <div class="privacy"><span class="lbl">Varför det är byggt så</span>
@@ -604,7 +653,7 @@ Bedömningar av barn ska inte ligga på en server, och de ska inte kunna läsas 
 siffrorna både låsta och utestängda från allt appen skriver ut eller exporterar. Det enda som kan
 läcka dem är en full backup – behandla den som en privat fil.</div>
 
-<h2><span class="n">19</span>Om något strular</h2>
+<h2><span class="n">20</span>Om något strular</h2>
 <table>
   <tr><th>Symtom</th><th>Vad du gör</th></tr>
   <tr><td>Truppen är borta efter omstart</td><td>Webbläsaren sparar inte data för filen. Se den orange rutan i avsnitt 1 – lägg filen på en webbadress. Har du en backup: återställ den efteråt.</td></tr>
@@ -616,11 +665,11 @@ läcka dem är en full backup – behandla den som en privat fil.</div>
   <tr><td>Grupperna blir sneda</td><td>Kontrollera låsta par – för många låsningar tvingar in spelare i samma grupp. Kontrollera också att bedömningarna inte är för gamla.</td></tr>
   <tr><td>Loggan syns inte</td><td>Ladda upp den igen i <b class="ui">Inställningar → Laglogga</b>. Mycket stora bildfiler kan behöva sparas om som PNG först.</td></tr>
   <tr><td>Texten är för liten på en liten skärm</td><td>Vänd enheten till liggande läge och lägg appen på hemskärmen – då försvinner webbläsarens adressfält. Appen är gjord för liggande format.</td></tr>
-  <tr><td>Appen beter sig olikt på två enheter</td><td>Varje enhet har sin egen data och sitt eget PIN-läge. Inget synkas automatiskt – flytta över med en backup enligt avsnitt 16.</td></tr>
+  <tr><td>Appen beter sig olikt på två enheter</td><td>Varje enhet har sin egen data och sitt eget PIN-läge. Inget synkas automatiskt – flytta över med en backup enligt avsnitt 18.</td></tr>
 </table>
 
 <footer>
-  Teambuilder 2.3 · handbok · Uppdaterad december 2026 · All data lagras lokalt på enheten.
+  Teambuilder 2.12 · handbok · Uppdaterad december 2026 · All data lagras lokalt på enheten.
   Bedömningar visas aldrig i resultat, utskrifter eller exporter.
 </footer>
 

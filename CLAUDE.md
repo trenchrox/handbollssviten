@@ -23,7 +23,7 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.5 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Startsidan | 2.6 | `index.html`, `APP_VERSION` (visas längst ner) |
 | Tracker | 2.8 | `handball_g_trk_ipad.html`, `APP_VERSION` |
 | Teambuilder | 2.12 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
 | Playbook | 2.4 | `playbook.html`, `APP_VERSION` |
@@ -125,7 +125,7 @@ Vid införandet:
 
 Startsidans kort **Manualer** öppnar `manualer.html`, som listar en manual per app. Varje manual finns som webbsida (`manualer/<app>.html`, med en fast översta rad: **Hem**, **Manualer** och **Ladda ner PDF**) och som PDF (`manualer/<namn>.pdf`), på samma sätt som målvaktskompendiet. Källan bor i respektive apps repo och kopieras hit.
 
-Webbsidorna byggs med `node manualer/bygg.cjs`. Skriptet läser källorna från de lokala klonerna (sökvägarna kan sättas med miljövariablerna `TRACKER_HTML`, `TEAMBUILDER_HANDBOK`, `PLAYBOOK_GUIDE`, `PRACTICEPLANNER_MANUAL` och `MATCHANALYS_MANUAL`), lägger på översta raden och en liten webblayout, och bygger också Trackers PDF. De andra PDF:erna byggs i sina egna repon och kopieras in. Kör om skriptet efter att en källa har ändrats.
+Webbsidorna byggs med `node manualer/bygg.cjs`. Skriptet läser källorna från de lokala klonerna (sökvägarna kan sättas med miljövariablerna `TRACKER_HTML`, `TEAMBUILDER_HANDBOK`, `PLAYBOOK_GUIDE`, `PRACTICEPLANNER_MANUAL`, `MATCHANALYS_MANUAL` och `VIDEOANALYS_MANUAL`), lägger på översta raden och en liten webblayout, och bygger också Trackers PDF. De andra PDF:erna byggs i sina egna repon och kopieras in. Kör om skriptet efter att en källa har ändrats.
 
 | App | Webbsida och PDF här | Källa |
 | --- | --- | --- |
@@ -134,6 +134,7 @@ Webbsidorna byggs med `node manualer/bygg.cjs`. Skriptet läser källorna från 
 | Playbook | `manualer/playbook.html`, `playbook-guide.pdf` | `docs/guide.html` och `docs/Playbook-guide.pdf` i `trenchrox/playbook-handboll` (PDF med `node docs/make_guide_pdf.cjs`). |
 | PracticePlanner | `manualer/practiceplanner.html`, `practiceplanner-manual.pdf` | `docs/manual.html` och `docs/practiceplanner-manual.pdf` i `trenchrox/practiceplanner` (PDF med `node docs/make_manual_pdf.cjs`). Skärmbilderna ligger inbäddade i sidan. |
 | Matchanalys | `manualer/matchanalys.html`, `matchanalys-manual.pdf` | `docs/manual.html` och `docs/matchanalys-manual.pdf` i `trenchrox/match_summary` (PDF med `node docs/make_manual_pdf.cjs`). |
+| Videoanalys | `manualer/videoanalys.html`, `videoanalys-manual.pdf` | `docs/manual.html` och `docs/videoanalys-manual.pdf` i `trenchrox/videoanalys` (PDF med `node docs/make_manual_pdf.cjs`). Skärmbilderna är inbäddade i sidan. |
 
 **Regel för alla appar (infört 2026-12-07):** manualerna skrivs inte om vid varje ändring. Varje app samlar ändringar i en lista i sitt repo och skriver om manualen när listan har tio. Det som kopieras hit (`manualer/`) uppdateras då, inte tidigare. Se "Manualen: samla tio ändringar" i respektive repos `CLAUDE.md`.
 

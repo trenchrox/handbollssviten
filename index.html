@@ -85,6 +85,7 @@
   .card.disabled { opacity: .45; filter: grayscale(1); cursor: not-allowed; }
   .card.disabled:hover { border-color: var(--line); background: var(--panel); }
   .desc { color: var(--ink-dim); font-size: 15px; margin-top: -8px; }
+  .bk { color: var(--ink-dim); font-size: 13px; margin-top: auto; padding-top: 6px; }
 
   /* ---------- Gemensam profil (klubb och lag) ---------- */
   .profil-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; margin: 0 auto 26px; padding: 6px 22px 6px; color: var(--ink); text-align: center; }
@@ -264,7 +265,7 @@
 <dialog class="profil" id="profilDlg" aria-labelledby="profilTitel">
   <form id="profilForm" novalidate>
     <h2 id="profilTitel">Skapa klubbens profil</h2>
-    <p class="lead" id="profilLead">Profilen delas av alla verktyg på den här enheten, så att du slipper fylla i klubb och lag i varje verktyg. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten. Det lag du väljer på startsidan är det som visas i verktygen.</p>
+    <p class="lead" id="profilLead">Profilen delas av alla verktyg på den här enheten, så att du slipper fylla i klubb och lag i varje verktyg. Den innehåller bara klubbens namn och logga och lagens ålderskullar. Inget om spelare, och inget lämnar enheten. Verktygen visar klubbens namn och logga överst. Lagen väljer du än så länge i varje verktyg.</p>
     <label class="l" for="pfKlubb">Klubbnamn</label>
     <input type="text" id="pfKlubb" maxlength="60" autocomplete="off" placeholder="Till exempel Lugi HF">
     <label class="l" for="pfLogga">Klubbens logga (valfri)</label>
@@ -279,7 +280,7 @@
   </form>
 </dialog>
 <script>
-const APP_VERSION = '2.6';   // enda stället att ändra startsidans version på
+const APP_VERSION = '2.7';   // enda stället att ändra startsidans version på
 document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VERSION;
 (function () {
   var rot = document.documentElement, knapp = document.getElementById('temaBtn'), tc = document.querySelector('meta[name="theme-color"]');
@@ -294,6 +295,27 @@ document.getElementById('appVersion').textContent = 'Handbollssviten v' + APP_VE
     visa();
   };
   visa();
+})();
+</script>
+<script>
+/* Senaste backup per verktyg. Verktygen skriver en tidsstämpel (millisekunder) i localStorage när en backup laddas ner. Startsidan läser bara. */
+(function () {
+  var NYCKLAR = { 'handball_g_trk': 'handball_gk.backup', 'teambuilder-handboll': 'teambuilder.backup', 'playbook-handboll': 'handball_playbook.backup',
+    'practiceplanner': 'handbollssviten.practiceplanner.backup', 'match_summary': 'match_summary.backup', 'videoanalys': 'videoanalys.backup' };
+  var MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  function visa() {
+    Array.prototype.forEach.call(document.querySelectorAll('nav.grid a.card'), function (a) {
+      var m = /github\.io\/([^\/]+)/.exec(a.getAttribute('href') || ''), nyckel = m && NYCKLAR[m[1]];
+      if (!nyckel) return;
+      var t = 0; try { t = parseInt(localStorage.getItem(nyckel), 10) || 0; } catch (e) {}
+      var el = a.querySelector('.bk');
+      if (!el) { el = document.createElement('span'); el.className = 'bk'; a.appendChild(el); }
+      var d = t ? new Date(t) : null;
+      el.textContent = d ? 'Senaste backup: ' + d.getDate() + ' ' + MAN[d.getMonth()] + ' ' + d.getFullYear() : 'Ingen backup tagen på den här enheten';
+    });
+  }
+  visa();
+  window.addEventListener('pageshow', visa);
 })();
 </script>
 <script>

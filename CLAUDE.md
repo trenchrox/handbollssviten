@@ -23,13 +23,15 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.6 | `index.html`, `APP_VERSION` (visas längst ner) |
-| Tracker | 2.9 | `handball_g_trk_ipad.html`, `APP_VERSION` |
-| Teambuilder | 2.21 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
-| Playbook | 2.5 | `playbook.html`, `APP_VERSION` |
-| PracticePlanner | 2.7 | `practiceplanner.html`, `APP_VERSION` |
-| Matchanalys | 2.7 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
-| Videoanalys | 1.26 | `videoanalys.html`, `APP_VERSION` i `trenchrox/videoanalys`. Har inte räknats om till 2.x |
+| Startsidan | 2.7 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Tracker | 2.10 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Teambuilder | 2.22 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
+| Playbook | 2.6 | `playbook.html`, `APP_VERSION` |
+| PracticePlanner | 2.8 | `practiceplanner.html`, `APP_VERSION` |
+| Matchanalys | 2.8 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
+| Videoanalys | 1.27 | `videoanalys.html`, `APP_VERSION` i `trenchrox/videoanalys`. Har inte räknats om till 2.x |
+
+**Senaste backup (infört 2026-12-22).** Varje verktyg skriver en tidsstämpel (millisekunder som text) i `localStorage` när en backup laddas ner, och visar "Senaste backup: datum" vid sin backupknapp. Startsidan läser nycklarna och visar raden på varje kort. Nycklarna: `handball_gk.backup` (Tracker), `teambuilder.backup`, `handball_playbook.backup`, `handbollssviten.practiceplanner.backup`, `match_summary.backup` och `videoanalys.backup`. Inget annat än tiden sparas där, och startsidan skriver aldrig till dem.
 
 Manualerna anger vilken version de hör till. Byggs en ny version ska manualens versionstext följa med.
 

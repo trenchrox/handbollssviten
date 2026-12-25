@@ -23,13 +23,13 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 
 | Del | Version | Var den står |
 |---|---|---|
-| Startsidan | 2.7 | `index.html`, `APP_VERSION` (visas längst ner) |
-| Tracker | 2.10 | `handball_g_trk_ipad.html`, `APP_VERSION` |
-| Teambuilder | 2.22 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
-| Playbook | 2.6 | `playbook.html`, `APP_VERSION` |
-| PracticePlanner | 2.8 | `practiceplanner.html`, `APP_VERSION` |
-| Matchanalys | 2.8 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
-| Videoanalys | 1.27 | `videoanalys.html`, `APP_VERSION` i `trenchrox/videoanalys`. Har inte räknats om till 2.x |
+| Startsidan | 2.8 | `index.html`, `APP_VERSION` (visas längst ner) |
+| Tracker | 2.11 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Teambuilder | 2.24 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
+| Playbook | 2.7 | `playbook.html`, `APP_VERSION` |
+| PracticePlanner | 2.9 | `practiceplanner.html`, `APP_VERSION` |
+| Matchanalys | 2.9 | `data/modell.js` (`VERSION.app`) och `sw.js` (`APP_VERSION`), bygget kontrollerar att de är lika. Datamodellens version (`VERSION.datamodell`) är ett eget heltal och inte längre kopplad till appens första siffra |
+| Videoanalys | 1.28 | `videoanalys.html`, `APP_VERSION` i `trenchrox/videoanalys`. Har inte räknats om till 2.x |
 
 **Senaste backup (infört 2026-12-22).** Varje verktyg skriver en tidsstämpel (millisekunder som text) i `localStorage` när en backup laddas ner, och visar "Senaste backup: datum" vid sin backupknapp. Startsidan läser nycklarna och visar raden på varje kort. Nycklarna: `handball_gk.backup` (Tracker), `teambuilder.backup`, `handball_playbook.backup`, `handbollssviten.practiceplanner.backup`, `match_summary.backup` och `videoanalys.backup`. Inget annat än tiden sparas där, och startsidan skriver aldrig till dem.
 
@@ -173,6 +173,12 @@ Koderna i Korskörning (SK, FP, FS, HA, LK, PO, UK, SF och RE) pekar på övning
 ## Svitbandet
 
 `svitband.js` i repots rot är källan till bandet som ligger överst i alla appar (Hem, byte mellan apparna, klubbens namn och logga ur `svit_session`, bara visning). Varje app har en kopia som eget `<script data-app="…">` längst ner i sin fil. Koden ska vara lika i alla kopior: ändra här och kopiera till Tracker, Teambuilder (`src/shell.html`, bygg om), Playbook, PracticePlanner och Matchanalys (`src/index.template.html`, bygg om). Startsidan har inget band. Lagval i bandet är inte byggt: det kräver att apparna kopplas till profilen först (se `Designbeslut_och_plan.md`). Matchanalys är utgråad i bandet tills appen är klar, som på startsidan. Videoanalys (`trenchrox/videoanalys`, egen app som byggs i sitt eget repo) är klickbar sedan 2026-12-03. Adresserna står i `APPAR` i `svitband.js`; ändras en av dem: kopiera till alla appar och bygg om.
+
+## Ikoner (infört 2026-12-25)
+
+Varje app har en ikon, och sviten en (bollen). De visas som flikikon och i svitbandet. Allt byggs av `tools/bygg_ikoner.py`: ändra en ikon där och kör skriptet, så skrivs `ikoner/*.svg`, ikonerna i `svitband.js`, bandets kopior och flikikonerna i alla appar. Bygg sedan om Teambuilder och Matchanalys och höj versionerna.
+
+Ikonerna har genomskinlig bakgrund och svitens gula (`#fcab00`). Det mörka i dem blir vitt på mörk botten. De är inga appikoner för iPads hemskärm: en sådan måste ha fylld bakgrund och finns inte än.
 
 ## Filma övningar
 

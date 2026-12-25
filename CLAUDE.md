@@ -24,7 +24,7 @@ Detaljerna om varje apps inloggning och lagring står under "Inloggning" i respe
 | Del | Version | Var den står |
 |---|---|---|
 | Startsidan | 2.9 | `index.html`, `APP_VERSION` (visas längst ner) |
-| Tracker | 2.11 | `handball_g_trk_ipad.html`, `APP_VERSION` |
+| Tracker | 2.12 | `handball_g_trk_ipad.html`, `APP_VERSION` |
 | Teambuilder | 2.24 | `src/app.js`, `APP_VERSION` (bygg om). Datans version är `DATA_VERSION`, en annan sak |
 | Playbook | 2.7 | `playbook.html`, `APP_VERSION` |
 | PracticePlanner | 2.9 | `practiceplanner.html`, `APP_VERSION` |

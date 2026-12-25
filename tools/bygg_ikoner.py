@@ -4,7 +4,7 @@
 Kör:  python3 tools/bygg_ikoner.py
 
 Skriver ikoner/<app>.svg, lägger ikonerna i svitband.js, kopierar bandet till
-alla appar och sätter flikikonen i varje app och på startsidan. Apparnas repon
+alla appar, sätter flikikonen i varje app och på startsidan och fyller startsidans kort. Apparnas repon
 förväntas ligga bredvid sviterepot. Bygg om Teambuilder och Matchanalys efteråt.
 
 Ikonerna har genomskinlig bakgrund. Det som är mörkt i dem är currentColor, så
@@ -119,6 +119,16 @@ def satt_flikikon(sida, namn):
     sida.write_text(ny, encoding='utf-8', newline='')
 
 
+def satt_kortikoner(sida):
+    """Startsidans kort: <span class="ik" data-ik="app"></span> fylls med ikonen. Det mörka följer textfärgen."""
+    def fyll(m):
+        namn = m.group(2)
+        return f'{m.group(1)}<svg viewBox="-25 -25 52 52" aria-hidden="true">{inre(namn, "kort-" + namn + "-")}</svg>{m.group(3)}'
+    text, n = re.subn(r'(<span class="ik" data-ik="([a-z]+)">).*?(</span>)', fyll, sida.read_text(encoding='utf-8'))
+    assert n == 6, f'väntade sex kort i {sida}, hittade {n}'
+    sida.write_text(text, encoding='utf-8', newline='')
+
+
 def main():
     (SVIT / 'ikoner').mkdir(exist_ok=True)
     for namn in IKONER:
@@ -137,6 +147,7 @@ def main():
     band.write_text(text, encoding='utf-8', newline='')
 
     satt_flikikon(SVIT / 'index.html', 'hem')
+    satt_kortikoner(SVIT / 'index.html')
     for namn, stig in APPFILER.items():
         sida = ROT / stig
         if not sida.exists():
